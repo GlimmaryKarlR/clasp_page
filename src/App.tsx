@@ -10,7 +10,7 @@ import {
 /* ------------------------------------------------------------------ */
 
 const ATLAS_URL = 'https://claspatlas.vercel.app/';
-const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/tag/v0.7.1';
+const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/tag/v0.7.2';
 
 const NAV = [
   { label: 'Platform', href: '#platform' },
@@ -227,7 +227,7 @@ function Nav() {
         <a href="#top" className="flex items-center gap-3">
           <Logo size={30} />
           <span className="font-display text-base font-semibold tracking-tight">ClaspOS</span>
-          <span className="hidden font-mono text-[10px] text-zinc-500 sm:inline">v0.7.1</span>
+          <span className="hidden font-mono text-[10px] text-zinc-500 sm:inline">v0.7.2</span>
         </a>
         <nav className="hidden items-center gap-6 lg:flex">
           {NAV.filter((n) => n.label !== 'Download').map((n) => (
@@ -267,8 +267,13 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 grid-overlay" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
         <div>
-          <h1 className="font-display text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-[66px]">
-            Ai does the busy work,<br /><span className="text-zinc-400">So you can think.</span>
+          <h1 className="font-display font-semibold tracking-tight">
+            <span className="block text-5xl leading-[1.03] sm:text-6xl lg:text-[64px]">
+              Your Software.<br />Your Hardware.
+            </span>
+            <span className="mt-3 block text-2xl leading-[1.15] text-zinc-400 sm:text-3xl lg:text-[36px]">
+              Local Ai In Your Workflow.
+            </span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
             Control your software, shop hardware, or office network from your local workspace.
@@ -499,13 +504,13 @@ function RegulatedData() {
   );
 }
 
-const RELEASES = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v0.7.1';
+const RELEASES = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v0.7.2';
 const MOBILE_APK = 'https://github.com/GlimmaryKarlR/ClaspOsMobile-Releases/releases/download/v0.1.3/ClaspMobile-0.1.3-android.apk';
 const DOWNLOADS = [
-  { label: 'macOS · Apple Silicon', file: `${RELEASES}/ClaspOs-0.7.1-mac-applesilicon.dmg`, icon: Command, note: 'M1 / M2 / M3 / M4' },
-  { label: 'macOS · Intel', file: `${RELEASES}/ClaspOs-0.7.1-mac-intel.dmg`, icon: Monitor, note: 'x86_64' },
-  { label: 'Windows', file: `${RELEASES}/ClaspOs-0.7.1-windows.exe`, icon: AppWindow, note: '64-bit installer' },
-  { label: 'Linux', file: `${RELEASES}/ClaspOs-0.7.1-linux.AppImage`, icon: TerminalSquare, note: 'Universal AppImage' },
+  { label: 'macOS · Apple Silicon', file: `${RELEASES}/ClaspOs-0.7.2-mac-applesilicon.dmg`, icon: Command, note: 'M1 / M2 / M3 / M4' },
+  { label: 'macOS · Intel', file: `${RELEASES}/ClaspOs-0.7.2-mac-intel.dmg`, icon: Monitor, note: 'x86_64' },
+  { label: 'Windows', file: `${RELEASES}/ClaspOs-0.7.2-windows.exe`, icon: AppWindow, note: '64-bit installer' },
+  { label: 'Linux', file: `${RELEASES}/ClaspOs-0.7.2-linux.AppImage`, icon: TerminalSquare, note: 'Universal AppImage' },
 ];
 
 function Download() {
