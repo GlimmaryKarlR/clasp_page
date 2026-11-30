@@ -26,10 +26,6 @@ body {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 80%);
 }
 
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-.animate-marquee { animation: marquee 45s linear infinite; }
-
 @keyframes atlas-spin { to { transform: rotate(360deg); } }
 
 .atlas-rotor {

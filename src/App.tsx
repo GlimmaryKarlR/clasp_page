@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import {
   Cpu, Download as DownloadIcon, ArrowRight, ArrowUpRight, Github, Menu, X, Check,
-  Monitor, Command, AppWindow, CircleDot, Radar, HeartPulse, TerminalSquare,
-  Scale, Plane, Braces, Database, ShieldCheck, Smartphone,
-  Layers3, Sparkles, Cog, PenTool,
+  Monitor, Command, AppWindow, CircleDot, TerminalSquare,
+  ShieldCheck, Lock, Smartphone, Layers3,
 } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
@@ -15,9 +14,7 @@ const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/release
 
 const NAV = [
   { label: 'Platform', href: '#platform' },
-  { label: 'How it works', href: '#how' },
-  { label: 'Use cases', href: '#use-cases' },
-  { label: 'Industry Atlas', href: '#industries' },
+  { label: 'Regulated Data', href: '#regulated-data' },
   { label: 'Releases', href: RELEASES_PAGE },
   { label: 'Download', href: '#download' },
 ];
@@ -27,20 +24,6 @@ const STATS = [
   { value: '1,540+', label: 'Clasped devices & apps', note: 'Software hooks and local hardware protocols.' },
   { value: '42', label: 'Baseline hubs', note: 'Ready-to-run industry starter stacks.' },
   { value: '10+', label: 'Model providers', note: 'Local open models or Bring Your Own Cloud.' },
-];
-
-const INDUSTRIES = [
-  'Lawyers & Legal', 'Graphic Design', 'Architecture / BIM', 'Automotive & Industrial',
-  'Accounting & Finance', 'Marketing', 'Construction', 'Insurance', 'Engineering',
-  'Healthcare', 'Video & Film', 'Game Development', 'Data Science', 'DevOps',
-  'Real Estate', 'Human Resources', 'Financial Trading', 'Logistics', 'E-Commerce',
-  'Cybersecurity', 'Pharmaceutical R&D', 'Semiconductors', 'Defense Tech', 'AppSec',
-  'IP Protection', 'Inspection & NDT', 'Federal Compliance', 'Robotics', 'Aviation',
-  'Renewable Energy', 'Mining', 'Agriculture', 'Government', 'Interior Design',
-  'Music Production', 'Advertising', 'Non-Profit', 'Humanoid Systems', 'Space & Satellite',
-  'AI Assistants', 'Wearables', 'XR / Spatial', 'Maritime', 'Rail', 'Smart Buildings',
-  'Negotiations', 'Scam Detection', 'Procurement', 'Enterprise HCM', 'Customer Experience',
-  'Payer Operations', 'Healthcare AI', 'Transformation', 'Global Finance Ops', 'Enterprise Governance',
 ];
 
 function Logo({ size = 28 }: { size?: number }) {
@@ -291,6 +274,14 @@ function Hero() {
             Control your software, shop hardware, or office network from your local workspace.
             Run it all from your phone, without leaking proprietary data to frontier labs.
           </p>
+          <a
+            href={ATLAS_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
+          >
+            Browse all 77 industries in the Clasp Atlas <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
               <span className="inline-flex items-center gap-2 rounded-[10px] bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-neutral-800">
@@ -416,103 +407,92 @@ function Platform() {
   );
 }
 
-const STEPS = [
-  { n: '01', title: 'Auto-discover your local network', body: 'ClaspOS scans your workstation and local Wi-Fi to map installed applications, IPs, and connected hardware automatically—no manual setup.', icon: Radar },
-  { n: '02', title: 'Keep your data internal (BYOC)', body: 'Use local open-weight models or Bring Your Own Cloud (Mistral, Azure OpenAI, NVIDIA, Gemini, and more). Use any model you want without a third party “borrowing” your proprietary data.', icon: ShieldCheck },
-  { n: '03', title: 'Initiate Clasp and dispatch', body: 'Describe the outcome on desktop or mobile. Your agents coordinate across tools, audit the output, and save real files directly to your project folders.', icon: Sparkles },
+const WORKFLOW_TIERS = [
+  {
+    icon: Lock,
+    seat: 'Free Seat',
+    title: 'Unregulated Workflows',
+    summary: 'For everyday engineering, software, design, and general automation with non-sensitive data.',
+    items: [
+      { label: '38 general domains', detail: 'CAD/CAM, software, data science, media, retail, and agriculture.' },
+      { label: '15 free starter runs', detail: 'Run multi-agent clusters locally out of the box.' },
+      { label: 'Hard session boundary', detail: 'Regulated industries, redaction, and Vector Cache stay locked so sensitive work never mixes into general sessions.' },
+    ],
+  },
+  {
+    icon: ShieldCheck,
+    seat: 'Pro Seat',
+    title: 'Regulated Workflows',
+    summary: 'For PHI, financial records, legal privilege, government, defense, and safety-critical ops.',
+    items: [
+      { label: 'All 77 domains unlocked', detail: 'Adds healthcare, biotech, banking, legal, cyber, aerospace, and compliance.' },
+      { label: 'ZK Data Control', detail: 'Scans outbound prompts and files, quarantines sensitive values into local zero-knowledge nonces, and rehydrates them only on your machine.' },
+      { label: 'Local memory & Vector Cache', detail: 'Captures workflow context and semantic memory locally with zero frontier return.' },
+      { label: 'Safety interlocks & SSO', detail: 'Compliance gates, human sign-off on high-liability edge cases, and native Okta, Azure AD, and Keycloak enforcement.' },
+    ],
+  },
 ];
 
-function How() {
+function RegulatedData() {
   return (
-    <section id="how" className="relative border-y border-white/[0.06] bg-white/[0.015] py-24 sm:py-28">
+    <section id="regulated-data" className="relative border-y border-white/[0.06] bg-white/[0.015] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">How it works</div>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">One button.<br />No busy work.</h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-zinc-400">Three steps from local scan to finished deliverables—with your IP kept strictly internal.</p>
+        <div className="max-w-3xl">
+          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Regulated Data</div>
+          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            AI that never phones home.
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-zinc-400">
+            External models siphon valuable context back to providers. ClaspOS separates everyday
+            automation from compliance-bound work—so strict data controls apply only when liability
+            requires it.
+          </p>
         </div>
-        <div className="relative mt-14 grid gap-8 md:grid-cols-3">
-          <div className="absolute left-0 right-0 top-9 hidden h-px bg-white/[0.08] md:block" />
-          {STEPS.map((s) => {
-            const Icon = s.icon;
+
+        <div className="mt-12 grid gap-4 lg:grid-cols-2">
+          {WORKFLOW_TIERS.map((tier) => {
+            const Icon = tier.icon;
             return (
-              <div key={s.n} className="relative">
-                <div className="relative z-10 inline-flex h-[72px] w-[72px] items-center justify-center rounded-2xl border border-white/10 bg-[#0a0a0c]">
-                  <Icon className="h-6 w-6 text-zinc-200" strokeWidth={1.5} />
-                  <span className="absolute -right-2 -top-2 font-mono text-[10px] text-zinc-500">{s.n}</span>
+              <div
+                key={tier.seat}
+                className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-neutral-950">
+                      <Icon className="h-4 w-4 text-zinc-300" strokeWidth={1.6} />
+                    </span>
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">{tier.seat}</div>
+                      <h3 className="font-display text-xl font-semibold text-zinc-100">{tier.title}</h3>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="mt-6 font-display text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.body}</p>
+
+                <p className="mt-5 text-sm leading-relaxed text-zinc-400">{tier.summary}</p>
+
+                <ul className="mt-6 space-y-4 border-t border-white/[0.06] pt-6">
+                  {tier.items.map((item) => (
+                    <li key={item.label} className="flex items-start gap-3">
+                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-zinc-500" strokeWidth={1.8} />
+                      <div className="text-sm leading-relaxed text-zinc-400">
+                        <span className="font-medium text-zinc-200">{item.label}</span>
+                        <span className="text-zinc-600"> — </span>
+                        <span>{item.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}
         </div>
-      </div>
-    </section>
-  );
-}
 
-const USES = [
-  { icon: Cog, title: 'Manufacturing & Robotics', sub: 'Shop Floor & CNC', body: 'Run an entire shop floor from your phone on-prem. ClaspOS translates one workflow across FANUC, ABB, KUKA, Haas, and 3D printers without leaking part files.' },
-  { icon: PenTool, title: 'Engineering & Design', sub: 'CAD, BIM & Creative Suites', body: 'Connect Fusion 360, Revit, and Adobe InDesign, Illustrator, and Photoshop directly to your local agents for production-grade deliverables.' },
-  { icon: HeartPulse, title: 'Healthcare & Biotech', sub: 'Labs & Instruments', body: 'Bridge liquid handlers, sequencers, and plate readers with electronic lab notebooks in validated, air-gapped environments.' },
-  { icon: Scale, title: 'Legal & Compliance', sub: 'Vaults & Audits', body: 'Run contract review, eDiscovery, and SOC 1/2, DFARS, NIST, and ANSI evidence workflows without sensitive client files leaving your machine.' },
-  { icon: Database, title: 'Software & Data', sub: 'Repos, GPUs & Pipelines', body: 'Orchestrate local IDEs, containers, GPU nodes, and data pipelines with diff-level approval gates and zero cloud lock-in.' },
-  { icon: Plane, title: 'Aviation, Energy & Field Ops', sub: 'Remote & Off-Grid', body: 'Coordinate avionics benches, grid telemetry, and field inspections—even over encrypted SMS when cellular data drops.' },
-];
-
-function UseCases() {
-  return (
-    <section id="use-cases" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Use cases</div>
-      <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Built for your house, lab,<br />office, or shop floor.</h2>
-      <div className="mt-12 grid gap-3 md:grid-cols-2">
-        {USES.map((u) => {
-          const Icon = u.icon;
-          return (
-            <div key={u.title} className="group flex gap-5 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04] sm:p-6">
-              <div className="mt-0.5 shrink-0">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-neutral-950"><Icon className="h-4 w-4 text-zinc-300" strokeWidth={1.6} /></span>
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-display text-base font-semibold">{u.title} <span className="font-normal text-zinc-500">— {u.sub}</span></h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">{u.body}</p>
-              </div>
-              <ArrowUpRight className="ml-auto mt-1 h-3.5 w-3.5 shrink-0 text-zinc-600 transition-colors group-hover:text-zinc-200" />
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function Industries() {
-  const row = [...INDUSTRIES, ...INDUSTRIES];
-  return (
-    <section id="industries" className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.015] py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">The Industry Atlas</div>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">77 industries,<br />mapped in one Atlas.</h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
-              Never retrain a team from scratch on new software or hardware. Every industry stack ships
-              with preloaded domain intelligence, protocols, and tool hooks out of the box.{' '}
-              <a href={ATLAS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-zinc-200 underline decoration-zinc-600 underline-offset-2 transition-colors hover:text-white">
-                Browse the full 77-industry Atlas <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative mt-12 flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div className="animate-marquee flex shrink-0 gap-2 pr-2">
-          {row.map((name, i) => (
-            <span key={`${name}-${i}`} className="whitespace-nowrap rounded-full border border-white/[0.07] bg-white/[0.02] px-4 py-2 text-xs text-zinc-400">{name}</span>
-          ))}
+        <div className="mt-4 flex flex-col justify-between gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-6 py-4 sm:flex-row sm:items-center">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300">No Frontier Return</span>
+          <span className="text-xs leading-relaxed text-zinc-400 sm:text-sm">
+            Company-wide workflows, staff risk guardrails, and verified deliverables stay strictly on premises.
+          </span>
         </div>
       </div>
     </section>
@@ -576,7 +556,7 @@ function Footer() {
         <div className="flex items-center gap-3"><Logo size={24} /><span className="font-display text-sm font-semibold">ClaspOS</span><span className="font-mono text-[10px] text-zinc-600">© 2026</span></div>
         <div className="flex items-center gap-6 font-mono text-[10px] text-zinc-600">
           <a href="#platform" className="hover:text-zinc-300">Platform</a>
-          <a href="#industries" className="hover:text-zinc-300">Industry Atlas</a>
+          <a href="#regulated-data" className="hover:text-zinc-300">Regulated Data</a>
           <a href="#download" className="hover:text-zinc-300">Download</a>
           <a href={RELEASES_PAGE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-300">Releases <ArrowUpRight className="h-3 w-3" /></a>
         </div>
@@ -593,9 +573,7 @@ export default function App() {
         <Hero />
         <Stats />
         <Platform />
-        <How />
-        <UseCases />
-        <Industries />
+        <RegulatedData />
         <Download />
       </main>
       <Footer />
