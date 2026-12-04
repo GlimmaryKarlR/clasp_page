@@ -20,8 +20,8 @@ const NAV = [
 ];
 
 const STATS = [
-  { value: '77', label: 'Industries mapped', note: 'Domain rules, standards, and workflows preloaded.' },
-  { value: '1,540+', label: 'Clasped devices & apps', note: 'Software hooks and local hardware protocols.' },
+  { value: '78', label: 'Industries mapped', note: 'Domain rules, standards, and workflows preloaded.' },
+  { value: '1,560+', label: 'Clasped devices & apps', note: 'Software hooks and local hardware protocols.' },
   { value: '42', label: 'Baseline hubs', note: 'Ready-to-run industry starter stacks.' },
   { value: '10+', label: 'Model providers', note: 'Local open models or Bring Your Own Cloud.' },
 ];
@@ -129,7 +129,7 @@ function ChordAtlas() {
   const [hovered, setHovered] = useState<number | null>(null);
   return (
     <div className="w-full select-none">
-      <svg viewBox="0 0 540 540" className="mx-auto w-full" fill="none" aria-label="Circular chord diagram of 77 industries mapped in the Clasp Atlas">
+      <svg viewBox="0 0 540 540" className="mx-auto w-full" fill="none" aria-label="Circular chord diagram of 78 industries mapped in the Clasp Atlas">
         <g className="atlas-rotor">
           {/* faint guide rings */}
           <circle cx={CCX} cy={CCY} r={R_OUT + 10} stroke="white" strokeOpacity="0.045" strokeWidth="1" vectorEffect="non-scaling-stroke" />
@@ -285,7 +285,7 @@ function Hero() {
             rel="noreferrer"
             className="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
           >
-            Browse all 77 industries in the Clasp Atlas <ArrowUpRight className="h-3.5 w-3.5" />
+            Browse all 78 industries in the Clasp Atlas <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
@@ -430,7 +430,7 @@ const WORKFLOW_TIERS = [
     title: 'Regulated Workflows',
     summary: 'For PHI, financial records, legal privilege, government, defense, and safety-critical ops.',
     items: [
-      { label: 'All 77 domains unlocked', detail: 'Adds healthcare, biotech, banking, legal, cyber, aerospace, and compliance.' },
+      { label: 'All 78 domains unlocked', detail: 'Adds healthcare, biotech, banking, legal, cyber, aerospace, and compliance.' },
       { label: 'ZK Data Control', detail: 'Scans outbound prompts and files, quarantines sensitive values into local zero-knowledge nonces, and rehydrates them only on your machine.' },
       { label: 'Local memory & Vector Cache', detail: 'Captures workflow context and semantic memory locally with zero frontier return.' },
       { label: 'Safety interlocks & SSO', detail: 'Compliance gates, human sign-off on high-liability edge cases, and native Okta, Azure AD, and Keycloak enforcement.' },
