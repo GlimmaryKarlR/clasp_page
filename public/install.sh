@@ -56,9 +56,12 @@ if [ "$PLATFORM" = "mac" ]; then
   info "Downloading $ASSET"
   curl -fsSL "$BASE/$ASSET" -o "$DMG" || err "Download failed"
   info "Mounting disk image"
-  MOUNT=$(hdiutil attach "$DMG" -nobrowse -noautoopen | awk '/\/Volumes\// {print $3}' | tail -1)
+  # hdiutil prints a variable number of checksum lines before the mount line,
+  # and the volume name contains spaces ("ClaspOs 0.7.6"). Grab everything from
+  # /Volumes/ to end-of-line instead of a fixed field.
+  MOUNT=$(hdiutil attach "$DMG" -nobrowse -noautoopen | sed -n 's#.*\(/Volumes/.*\)$#\1#p' | tail -1)
   [ -n "$MOUNT" ] || err "Could not mount DMG"
-  APP=$(find "$MOUNT" -maxdepth 1 -name "*.app" -type d | head -1)
+  APP=$(find "$MOUNT" -maxdepth 2 -name "*.app" -type d | head -1)
   [ -n "$APP" ] || err "No .app found in DMG"
   rm -rf "$INSTALL_DIR/ClaspShell.app"
   cp -R "$APP" "$INSTALL_DIR/ClaspShell.app"

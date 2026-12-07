@@ -1,7 +1,10 @@
 # ClaspShell one-line installer for Windows.
 # Usage (PowerShell): irm https://raw.githubusercontent.com/GlimmaryKarlR/ClaspOs-Releases/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
+# TLS 1.2 is required on Windows PowerShell 5.1; on PS7 these flags are inert.
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+# GitHub's API requires a User-Agent header on every request.
+$PSUserAgent = @('User-Agent' = 'ClaspOS-Installer/1.0')
 
 $Version = $env:CLASPOS_VERSION
 $InstallDir = if ($env:CLASPOS_INSTALL_DIR) { $env:CLASPOS_INSTALL_DIR } else { Join-Path $HOME '.claspos' }
@@ -9,7 +12,9 @@ $BinDir = Join-Path $InstallDir 'bin'
 
 function Info($m) { Write-Host ">> $m" -ForegroundColor Blue }
 function Ok($m)   { Write-Host "OK $m" -ForegroundColor Green }
-function Err($m)  { Write-Host "ERR $m" -ForegroundColor Red; exit 1 }
+# throw (not exit) so the error stays contained when piped through iex —
+# exit would terminate the user's entire PowerShell session.
+function Err($m)  { Write-Host "ERR $m" -ForegroundColor Red; throw $m }
 
 New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
 
@@ -17,7 +22,7 @@ New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
 # API before building the filename (a versionless ClaspOs-windows.exe 404s).
 if (-not $Version) {
   try {
-    $latest = Invoke-RestMethod -Uri 'https://api.github.com/repos/GlimmaryKarlR/ClaspOs-Releases/releases/latest' -UseBasicParsing
+    $latest = Invoke-RestMethod -Uri 'https://api.github.com/repos/GlimmaryKarlR/ClaspOs-Releases/releases/latest' -Headers $PSUserAgent
     $Version = ($latest.tag_name -replace '^v', '')
   } catch {
     Err 'Could not determine the latest ClaspOS version'
@@ -42,8 +47,10 @@ Ok "Installed to $exePath"
 
 # Add to user PATH (no admin required).
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if (-not $userPath) { $userPath = '' }
 if ($userPath -notlike "*$BinDir*") {
-  [Environment]::SetEnvironmentVariable('Path', "$userPath;$BinDir", 'User')
+  $newPath = if ($userPath) { "$userPath;$BinDir" } else { $BinDir }
+  [Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
   Ok "Added $BinDir to your PATH"
 }
 
