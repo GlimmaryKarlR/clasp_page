@@ -513,18 +513,19 @@ const DOWNLOADS = [
   { label: 'Linux', file: `${RELEASES}/ClaspOs-0.7.4-linux.AppImage`, icon: TerminalSquare, note: 'Universal AppImage' },
 ];
 
+const INSTALL_SCRIPTS_BASE = 'https://raw.githubusercontent.com/GlimmaryKarlR/clasp/main/scripts';
 const TERMINAL_COMMANDS = [
   {
     id: 'mac',
     label: 'macOS / Linux',
     hint: 'Paste into Terminal',
-    command: 'curl -fsSL https://claspos.ai.studio/install.sh | bash',
+    command: `curl -fsSL ${INSTALL_SCRIPTS_BASE}/install-claspos.sh | bash`,
   },
   {
     id: 'win',
     label: 'Windows',
     hint: 'Paste into PowerShell',
-    command: 'irm https://claspos.ai.studio/install.ps1 | iex',
+    command: `irm ${INSTALL_SCRIPTS_BASE}/install-claspos.ps1 | iex`,
   },
 ] as const;
 
