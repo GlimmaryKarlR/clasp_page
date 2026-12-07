@@ -568,7 +568,7 @@ function Download() {
               <Terminal className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
               Terminal install
             </h3>
-            <p className="text-xs text-zinc-500">Copy one line, paste into your terminal, and press Enter. Downloads, verifies, and launches ClaspShell.</p>
+            <p className="text-xs text-zinc-500">Paste into Terminal and Hit Enter.</p>
           </div>
           <div className="space-y-3">
             {TERMINAL_COMMANDS.map((c) => (
@@ -584,7 +584,6 @@ function Download() {
               </div>
             ))}
           </div>
-          <p className="mt-3 font-mono text-[10px] text-zinc-600">No dependencies · installs to ~/.claspos · no admin rights needed</p>
         </div>
 
         {/* 2. Download installer */}
