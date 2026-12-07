@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Cpu, Download as DownloadIcon, ArrowRight, ArrowUpRight, Github, Menu, X, Check,
   Monitor, Command, AppWindow, CircleDot, TerminalSquare,
-  ShieldCheck, Lock, Smartphone, Layers3,
+  ShieldCheck, Lock, Smartphone, Layers3, Copy, Terminal,
 } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
@@ -513,14 +513,73 @@ const DOWNLOADS = [
   { label: 'Linux', file: `${RELEASES}/ClaspOs-0.7.4-linux.AppImage`, icon: TerminalSquare, note: 'Universal AppImage' },
 ];
 
+const TERMINAL_COMMANDS = [
+  {
+    id: 'mac',
+    label: 'macOS / Linux',
+    hint: 'Paste into Terminal',
+    command: 'curl -fsSL https://claspos.ai.studio/install.sh | bash',
+  },
+  {
+    id: 'win',
+    label: 'Windows',
+    hint: 'Paste into PowerShell',
+    command: 'irm https://claspos.ai.studio/install.ps1 | iex',
+  },
+] as const;
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-neutral-950 px-2.5 py-1.5 font-mono text-[10px] text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
+      aria-label="Copy install command"
+    >
+      {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+      {copied ? 'Copied' : 'Copy'}
+    </button>
+  );
+}
+
 function Download() {
+  const [method, setMethod] = useState<'native' | 'terminal'>('native');
   return (
     <section id="download" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Get started</div>
         <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Keep your IP internal.<br />Start in minutes.</h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">Free to download and run locally. Your keys, models, and files stay on your hardware.</p>
-        <div className="mt-12 grid gap-3 sm:grid-cols-2">
+
+        <div className="mx-auto mt-10 inline-flex rounded-xl border border-white/10 bg-white/[0.02] p-1">
+          <button
+            type="button"
+            onClick={() => setMethod('native')}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors ${method === 'native' ? 'bg-white text-neutral-950' : 'text-zinc-400 hover:text-white'}`}
+          >
+            <DownloadIcon className="h-3.5 w-3.5" /> Download installer
+          </button>
+          <button
+            type="button"
+            onClick={() => setMethod('terminal')}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors ${method === 'terminal' ? 'bg-white text-neutral-950' : 'text-zinc-400 hover:text-white'}`}
+          >
+            <Terminal className="h-3.5 w-3.5" /> One-line install
+          </button>
+        </div>
+
+        {method === 'native' && (
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {DOWNLOADS.map((d) => {
             const Icon = d.icon;
             return (
@@ -538,6 +597,27 @@ function Download() {
             );
           })}
         </div>
+        )}
+
+        {method === 'terminal' && (
+        <div className="mt-8 space-y-3 text-left">
+          <p className="text-center text-xs text-zinc-500">Copy one line, paste it into your terminal, press Enter. It downloads, verifies, and launches ClaspShell.</p>
+          {TERMINAL_COMMANDS.map((c) => (
+            <div key={c.id} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-display text-sm font-semibold text-zinc-200">{c.label}</span>
+                <span className="font-mono text-[10px] text-zinc-500">{c.hint}</span>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-black/40 px-4 py-3">
+                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[11px] text-emerald-300 sm:text-xs">{c.command}</code>
+                <CopyButton text={c.command} />
+              </div>
+            </div>
+          ))}
+          <p className="text-center text-[10px] text-zinc-600">Requires Node.js 18+ · installs to ~/.claspos · no admin rights needed</p>
+        </div>
+        )}
+
         <a href={MOBILE_APK} download className="group mt-4 flex items-center justify-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-5 py-4 text-sm text-zinc-300 transition-all hover:border-white/25 hover:bg-white/[0.04]">
           <Smartphone className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
           <span className="font-display font-medium">Clasp Mobile</span>
