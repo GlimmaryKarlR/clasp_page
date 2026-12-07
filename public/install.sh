@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ClaspShell one-line installer for macOS / Linux.
-# Usage: curl -fsSL https://claspos.ai.studio/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/GlimmaryKarlR/ClaspOs-Releases/main/install.sh | bash
 set -euo pipefail
 
 RELEASES="https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/latest/download"
@@ -30,18 +30,22 @@ case "$ARCH" in
   *) err "Unsupported architecture: $ARCH" ;;
 esac
 
-# Resolve the asset name for this platform.
-if [ -n "$VERSION" ]; then
-  BASE="https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v${VERSION}"
-else
-  BASE="$RELEASES"
+# Resolve the exact version from the latest release. GitHub's
+# /releases/latest/download/ endpoint requires the exact asset filename, and
+# our assets are versioned — so a versionless name like ClaspOs--mac-intel.dmg
+# would 404. Ask the API for the tag, then build the real filename.
+if [ -z "$VERSION" ]; then
+  VERSION=$(curl -fsSL "https://api.github.com/repos/GlimmaryKarlR/ClaspOs-Releases/releases/latest" \
+    | tr -d '\n' | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v\([^"]*\)".*/\1/p')
 fi
+[ -n "$VERSION" ] || err "Could not determine the latest ClaspOS version"
+BASE="https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v${VERSION}"
 
 case "$PLATFORM" in
   mac)
-    if [ "$ARCH_NAME" = "arm64" ]; then ASSET="ClaspOs-${VERSION:-}-mac-applesilicon.dmg"; else ASSET="ClaspOs-${VERSION:-}-mac-intel.dmg"; fi
+    if [ "$ARCH_NAME" = "arm64" ]; then ASSET="ClaspOs-${VERSION}-mac-applesilicon.dmg"; else ASSET="ClaspOs-${VERSION}-mac-intel.dmg"; fi
     ;;
-  linux) ASSET="ClaspOs-${VERSION:-}-linux.AppImage" ;;
+  linux) ASSET="ClaspOs-${VERSION}-linux.AppImage" ;;
 esac
 
 info "Installing ClaspShell ($PLATFORM / $ARCH_NAME)..."

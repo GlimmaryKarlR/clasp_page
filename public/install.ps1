@@ -1,9 +1,8 @@
 # ClaspShell one-line installer for Windows.
-# Usage (PowerShell): irm https://claspos.ai.studio/install.ps1 | iex
+# Usage (PowerShell): irm https://raw.githubusercontent.com/GlimmaryKarlR/ClaspOs-Releases/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Releases = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/latest/download'
 $Version = $env:CLASPOS_VERSION
 $InstallDir = if ($env:CLASPOS_INSTALL_DIR) { $env:CLASPOS_INSTALL_DIR } else { Join-Path $HOME '.claspos' }
 $BinDir = Join-Path $InstallDir 'bin'
@@ -14,9 +13,21 @@ function Err($m)  { Write-Host "ERR $m" -ForegroundColor Red; exit 1 }
 
 New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
 
+# Our release assets are versioned, so resolve the exact latest tag from the
+# API before building the filename (a versionless ClaspOs-windows.exe 404s).
+if (-not $Version) {
+  try {
+    $latest = Invoke-RestMethod -Uri 'https://api.github.com/repos/GlimmaryKarlR/ClaspOs-Releases/releases/latest' -UseBasicParsing
+    $Version = ($latest.tag_name -replace '^v', '')
+  } catch {
+    Err 'Could not determine the latest ClaspOS version'
+  }
+}
+if (-not $Version) { Err 'Could not determine the latest ClaspOS version' }
+
 $arch = if ([Environment]::Is64BitOperatingSystem) { 'x64' } else { 'x86' }
-$fileName = if ($Version) { "ClaspOs-$Version-windows.exe" } else { 'ClaspOs-windows.exe' }
-$base = if ($Version) { "https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v$Version" } else { $Releases }
+$fileName = "ClaspOs-$Version-windows.exe"
+$base = "https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v$Version"
 
 Info "Installing ClaspShell (windows / $arch)..."
 $exePath = Join-Path $InstallDir $fileName
