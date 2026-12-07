@@ -584,7 +584,7 @@ function Download() {
               </div>
             ))}
           </div>
-          <p className="mt-3 font-mono text-[10px] text-zinc-600">Requires Node.js 18+ · installs to ~/.claspos · no admin rights needed</p>
+          <p className="mt-3 font-mono text-[10px] text-zinc-600">No dependencies · installs to ~/.claspos · no admin rights needed</p>
         </div>
 
         {/* 2. Download installer */}
