@@ -513,7 +513,7 @@ const DOWNLOADS = [
   { label: 'Linux', file: `${RELEASES}/ClaspOs-0.7.4-linux.AppImage`, icon: TerminalSquare, note: 'Universal AppImage' },
 ];
 
-const INSTALL_SCRIPTS_BASE = 'https://raw.githubusercontent.com/GlimmaryKarlR/clasp/main/scripts';
+const INSTALL_SCRIPTS_BASE = 'https://raw.githubusercontent.com/GlimmaryKarlR/clasp_page/main/public';
 const TERMINAL_COMMANDS = [
   {
     id: 'mac',
