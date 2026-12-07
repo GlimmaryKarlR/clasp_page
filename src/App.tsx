@@ -554,7 +554,6 @@ function CopyButton({ text }: { text: string }) {
 }
 
 function Download() {
-  const [method, setMethod] = useState<'native' | 'terminal'>('native');
   return (
     <section id="download" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
@@ -562,70 +561,68 @@ function Download() {
         <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Keep your IP internal.<br />Start in minutes.</h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">Free to download and run locally. Your keys, models, and files stay on your hardware.</p>
 
-        <div className="mx-auto mt-10 inline-flex rounded-xl border border-white/10 bg-white/[0.02] p-1">
-          <button
-            type="button"
-            onClick={() => setMethod('native')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors ${method === 'native' ? 'bg-white text-neutral-950' : 'text-zinc-400 hover:text-white'}`}
-          >
-            <DownloadIcon className="h-3.5 w-3.5" /> Download installer
-          </button>
-          <button
-            type="button"
-            onClick={() => setMethod('terminal')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors ${method === 'terminal' ? 'bg-white text-neutral-950' : 'text-zinc-400 hover:text-white'}`}
-          >
-            <Terminal className="h-3.5 w-3.5" /> One-line install
-          </button>
-        </div>
-
-        {method === 'native' && (
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {DOWNLOADS.map((d) => {
-            const Icon = d.icon;
-            return (
-              <a key={d.file} href={d.file} download
-                 className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 text-left transition-all hover:border-white/25 hover:bg-white/[0.05]">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-neutral-950"><Icon className="h-4 w-4 text-zinc-300" strokeWidth={1.6} /></span>
-                  <span>
-                    <span className="block font-display text-sm font-semibold">{d.label}</span>
-                    <span className="mt-0.5 block font-mono text-[10px] text-zinc-500">{d.note}</span>
-                  </span>
+        {/* 1. Terminal install */}
+        <div className="mt-14 text-left">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="inline-flex items-center gap-2 font-display text-lg font-semibold text-zinc-100">
+              <Terminal className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
+              Terminal install
+            </h3>
+            <p className="text-xs text-zinc-500">Copy one line, paste into your terminal, and press Enter. Downloads, verifies, and launches ClaspShell.</p>
+          </div>
+          <div className="space-y-3">
+            {TERMINAL_COMMANDS.map((c) => (
+              <div key={c.id} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-display text-sm font-semibold text-zinc-200">{c.label}</span>
+                  <span className="font-mono text-[10px] text-zinc-500">{c.hint}</span>
                 </div>
-                <DownloadIcon className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-200" />
-              </a>
-            );
-          })}
-        </div>
-        )}
-
-        {method === 'terminal' && (
-        <div className="mt-8 space-y-3 text-left">
-          <p className="text-center text-xs text-zinc-500">Copy one line, paste it into your terminal, press Enter. It downloads, verifies, and launches ClaspShell.</p>
-          {TERMINAL_COMMANDS.map((c) => (
-            <div key={c.id} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="font-display text-sm font-semibold text-zinc-200">{c.label}</span>
-                <span className="font-mono text-[10px] text-zinc-500">{c.hint}</span>
+                <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-black/40 px-4 py-3">
+                  <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[11px] text-emerald-300 sm:text-xs">{c.command}</code>
+                  <CopyButton text={c.command} />
+                </div>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-black/40 px-4 py-3">
-                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[11px] text-emerald-300 sm:text-xs">{c.command}</code>
-                <CopyButton text={c.command} />
-              </div>
-            </div>
-          ))}
-          <p className="text-center text-[10px] text-zinc-600">Requires Node.js 18+ · installs to ~/.claspos · no admin rights needed</p>
+            ))}
+          </div>
+          <p className="mt-3 font-mono text-[10px] text-zinc-600">Requires Node.js 18+ · installs to ~/.claspos · no admin rights needed</p>
         </div>
-        )}
 
-        <a href={MOBILE_APK} download className="group mt-4 flex items-center justify-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-5 py-4 text-sm text-zinc-300 transition-all hover:border-white/25 hover:bg-white/[0.04]">
-          <Smartphone className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
-          <span className="font-display font-medium">Clasp Mobile</span>
-          <span className="text-zinc-600">— iOS &amp; Android companion</span>
-          <DownloadIcon className="h-3.5 w-3.5 text-zinc-600 transition-colors group-hover:text-zinc-200" />
-        </a>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] text-zinc-600">
+        {/* 2. Download installer */}
+        <div className="mt-14 border-t border-white/[0.06] pt-12 text-left">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="inline-flex items-center gap-2 font-display text-lg font-semibold text-zinc-100">
+              <DownloadIcon className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
+              Download installer
+            </h3>
+            <p className="text-xs text-zinc-500">Direct native packages for desktop and mobile.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {DOWNLOADS.map((d) => {
+              const Icon = d.icon;
+              return (
+                <a key={d.file} href={d.file} download
+                   className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 text-left transition-all hover:border-white/25 hover:bg-white/[0.05]">
+                  <div className="flex items-center gap-4">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-neutral-950"><Icon className="h-4 w-4 text-zinc-300" strokeWidth={1.6} /></span>
+                    <span>
+                      <span className="block font-display text-sm font-semibold">{d.label}</span>
+                      <span className="mt-0.5 block font-mono text-[10px] text-zinc-500">{d.note}</span>
+                    </span>
+                  </div>
+                  <DownloadIcon className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-200" />
+                </a>
+              );
+            })}
+          </div>
+          <a href={MOBILE_APK} download className="group mt-3 flex items-center justify-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-5 py-4 text-sm text-zinc-300 transition-all hover:border-white/25 hover:bg-white/[0.04]">
+            <Smartphone className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
+            <span className="font-display font-medium">Clasp Mobile</span>
+            <span className="text-zinc-600">— iOS &amp; Android companion</span>
+            <DownloadIcon className="h-3.5 w-3.5 text-zinc-600 transition-colors group-hover:text-zinc-200" />
+          </a>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] text-zinc-600">
           <span className="inline-flex items-center gap-1.5"><Check className="h-3 w-3 text-zinc-500" /> Free to start</span>
           <span className="inline-flex items-center gap-1.5"><Check className="h-3 w-3 text-zinc-500" /> No cloud lock-in</span>
           <span className="inline-flex items-center gap-1.5"><Check className="h-3 w-3 text-zinc-500" /> Keys stay on your machine</span>
