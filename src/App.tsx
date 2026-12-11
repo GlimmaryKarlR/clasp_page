@@ -39,178 +39,599 @@ function Logo({ size = 28 }: { size?: number }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero graphic — compact circular chord diagram with light hover data */
+/* Hero graphic — Clasp Atlas circular chord diagram (42 hubs, 78 ind)*/
 /* ------------------------------------------------------------------ */
 
-const ATLAS_SECTORS = [
-  { name: 'Legal & Gov', color: '#A78BFA', industries: 10 },
-  { name: 'Design & Media', color: '#FBBF24', industries: 9 },
-  { name: 'Engineering', color: '#F87171', industries: 10 },
-  { name: 'Data & DevOps', color: '#60A5FA', industries: 10 },
-  { name: 'Health & Biotech', color: '#2DD4BF', industries: 10 },
-  { name: 'Finance & Ops', color: '#34D399', industries: 10 },
-  { name: 'Energy & Robotics', color: '#CBD5E1', industries: 10 },
+interface AtlasSector {
+  id: number;
+  name: string;
+  color: string;
+  industries: number;
+  summary: string;
+}
+
+const ATLAS_SECTORS: AtlasSector[] = [
+  { id: 0, name: 'Legal & Gov', color: '#A78BFA', industries: 11, summary: 'Bates intake, FOIA, eDiscovery, smart-card signing' },
+  { id: 1, name: 'Design & Media', color: '#FBBF24', industries: 11, summary: 'Color pipelines, RAW ingest, spatial mocap, DAW sync' },
+  { id: 2, name: 'Engineering', color: '#F87171', industries: 12, summary: 'BIM clash runs, LiDAR scans, CNC toolpaths, simulation' },
+  { id: 3, name: 'Data & DevOps', color: '#60A5FA', industries: 11, summary: 'Local GPU inference, GitOps builds, SIEM telemetry' },
+  { id: 4, name: 'Health & Biotech', color: '#2DD4BF', industries: 11, summary: 'DICOM imaging, SiLA 2 lab robotics, FHIR charting' },
+  { id: 5, name: 'Finance & Ops', color: '#34D399', industries: 11, summary: 'MICR check capture, POS vaults, ERP reconciliation' },
+  { id: 6, name: 'Energy & Robotics', color: '#CBD5E1', industries: 11, summary: 'OPC UA / SCADA control, RTK drones, grid telemetry' },
 ];
 
-const SEG_PER_SECTOR = 8;
-const SEG_COUNT = ATLAS_SECTORS.length * SEG_PER_SECTOR;
-const CCX = 270;
-const CCY = 270;
-const R_OUT = 148;
-const R_IN = 136;
-const R_ATTACH = 134;
+interface AtlasHub {
+  id: string;
+  label: string;
+  short: string;
+  kind: 'hw' | 'sw';
+  protocols: string;
+  clasps: number;
+  sectors: [number, number][];
+  anchor?: boolean;
+}
+
+// 21 Software hubs (right semicircle, indices 0..20) + 21 Hardware hubs (left semicircle, indices 21..41)
+const ATLAS_HUBS: AtlasHub[] = [
+  // Software (0..20)
+  { id: 'sw-acrobat', label: 'Adobe Acrobat & DocuSign', short: 'Acrobat / Sign', kind: 'sw', protocols: 'REST · CLI', clasps: 86, sectors: [[0, 5], [5, 3], [2, 2]], anchor: true },
+  { id: 'sw-legal', label: 'Relativity, Clio & Gov Portals', short: 'Legal / Claims', kind: 'sw', protocols: 'REST · GraphQL', clasps: 74, sectors: [[0, 7], [5, 2]] },
+  { id: 'sw-office', label: 'Microsoft Office & Excel', short: 'Excel / Office', kind: 'sw', protocols: 'OpenXML · COM', clasps: 112, sectors: [[5, 5], [0, 3], [2, 2]] },
+  { id: 'sw-erp', label: 'SAP, NetSuite & Oracle ERP', short: 'SAP / ERP', kind: 'sw', protocols: 'OData · ISO 20022', clasps: 94, sectors: [[5, 6], [6, 2], [3, 2]], anchor: true },
+  { id: 'sw-commerce', label: 'Shopify, Logistics & POS Ops', short: 'Shopify / WMS', kind: 'sw', protocols: 'GraphQL · SP-API', clasps: 68, sectors: [[5, 6], [1, 2]] },
+  { id: 'sw-crm', label: 'Salesforce, HubSpot & CRMs', short: 'Salesforce / CRM', kind: 'sw', protocols: 'Bulk API · Hooks', clasps: 62, sectors: [[5, 5], [1, 3], [0, 2]] },
+  { id: 'sw-ads', label: 'Google/Meta Ads & Publishing', short: 'Ads / CMS', kind: 'sw', protocols: 'Graph REST · WP-CLI', clasps: 54, sectors: [[1, 6], [5, 3]] },
+  { id: 'sw-figma', label: 'Figma, Canva & Brand DAM', short: 'Figma / DAM', kind: 'sw', protocols: 'Plugin API · REST', clasps: 78, sectors: [[1, 7], [3, 2]], anchor: true },
+  { id: 'sw-creative', label: 'Adobe Creative Cloud', short: 'Adobe CC', kind: 'sw', protocols: 'UXP · CEP Socket', clasps: 108, sectors: [[1, 7], [2, 2]] },
+  { id: 'sw-audio', label: 'DaVinci, Pro Tools & Audio/VFX', short: 'Resolve / DAW', kind: 'sw', protocols: 'Resolve Py · OSC', clasps: 88, sectors: [[1, 8], [3, 1]] },
+  { id: 'sw-3d', label: 'Blender, Unreal & Renderers', short: 'Blender / 3D', kind: 'sw', protocols: 'bpy · USD / FBX', clasps: 82, sectors: [[1, 5], [2, 4]], anchor: true },
+  { id: 'sw-cad', label: 'SolidWorks, Rhino & 3D Sim', short: 'SolidWorks / Sim', kind: 'sw', protocols: 'RhinoCompute · gRPC', clasps: 96, sectors: [[2, 7], [6, 3]] },
+  { id: 'sw-bim', label: 'Autodesk BIM & CAD', short: 'Revit / AutoCAD', kind: 'sw', protocols: 'Revit API · IFC', clasps: 102, sectors: [[2, 8], [6, 2]], anchor: true },
+  { id: 'sw-procore', label: 'Procore, PLM & Property Tech', short: 'Procore / PLM', kind: 'sw', protocols: 'REST · OData', clasps: 66, sectors: [[2, 6], [5, 3]] },
+  { id: 'sw-gis', label: 'Esri ArcGIS & Spatial GIS', short: 'ArcGIS / QGIS', kind: 'sw', protocols: 'ArcPy · GeoJSON', clasps: 79, sectors: [[2, 4], [6, 4], [0, 2]] },
+  { id: 'sw-scada', label: 'Ignition SCADA, MRO & Mining', short: 'SCADA / MRO', kind: 'sw', protocols: 'OPC UA · MQTT', clasps: 92, sectors: [[6, 7], [2, 3]], anchor: true },
+  { id: 'sw-health', label: 'Epic EHR, Benchling & Sci/Ed', short: 'EHR / Science', kind: 'sw', protocols: 'FHIR R4 · DICOMweb', clasps: 98, sectors: [[4, 8], [3, 2]] },
+  { id: 'sw-python', label: 'Python ML, Jupyter & LLMs', short: 'Python / ML', kind: 'sw', protocols: 'Jupyter · gRPC', clasps: 124, sectors: [[3, 5], [4, 3], [2, 2]], anchor: true },
+  { id: 'sw-sql', label: 'Snowflake, SQL & BI Analytics', short: 'SQL / BI', kind: 'sw', protocols: 'SQL · ODBC', clasps: 84, sectors: [[3, 5], [5, 4]] },
+  { id: 'sw-devops', label: 'Git, Docker, K8s & DevSecOps', short: 'Git / K8s', kind: 'sw', protocols: 'Git · K8s REST', clasps: 104, sectors: [[3, 8], [2, 2]] },
+  { id: 'sw-cyber', label: 'Splunk SIEM & Zero Trust IAM', short: 'SIEM / IAM', kind: 'sw', protocols: 'SCIM · OIDC · Syslog', clasps: 90, sectors: [[3, 5], [0, 4], [5, 2]], anchor: true },
+
+  // Hardware (21..41)
+  { id: 'hw-yubikey', label: 'YubiKey & Hardware HSMs', short: 'YubiKey / HSM', kind: 'hw', protocols: 'FIDO2 · PKCS#11', clasps: 88, sectors: [[0, 4], [3, 4], [5, 3]], anchor: true },
+  { id: 'hw-net', label: 'Firewalls, Switches & PDUs', short: 'Net / Firewall', kind: 'hw', protocols: 'NETCONF · SNMPv3', clasps: 82, sectors: [[3, 6], [6, 3], [0, 2]] },
+  { id: 'hw-gpu', label: 'GPU & HPC Compute Nodes', short: 'GPU / Compute', kind: 'hw', protocols: 'CUDA · Redfish REST', clasps: 118, sectors: [[3, 6], [4, 2], [2, 2]], anchor: true },
+  { id: 'hw-nas', label: 'Synology & Flash NAS Vaults', short: 'NAS Vaults', kind: 'hw', protocols: 'SMB3 · S3 Object Lock', clasps: 96, sectors: [[3, 4], [1, 3], [0, 3]] },
+  { id: 'hw-lab', label: 'Lab, Medical & Forensic Gear', short: 'Lab / Med', kind: 'hw', protocols: 'HL7 · DICOM · SiLA 2', clasps: 94, sectors: [[4, 8], [0, 2]] },
+  { id: 'hw-plc', label: 'Industrial PLCs, Robots & Grid', short: 'PLCs / Robots', kind: 'hw', protocols: 'OPC UA · Modbus TCP', clasps: 102, sectors: [[6, 7], [2, 3]], anchor: true },
+  { id: 'hw-drones', label: 'Drones & Multispectral UAVs', short: 'Drones / UAV', kind: 'hw', protocols: 'MAVLink · ROS', clasps: 78, sectors: [[6, 5], [2, 4], [4, 1]] },
+  { id: 'hw-survey', label: 'GNSS Survey & Field Sensors', short: 'GNSS / Sensors', kind: 'hw', protocols: 'NTRIP · LoRaWAN', clasps: 74, sectors: [[2, 5], [6, 5]] },
+  { id: 'hw-lidar', label: '3D Laser & LiDAR Scanners', short: 'LiDAR / 3D', kind: 'hw', protocols: 'Wi-Fi REST · TCP/IP', clasps: 84, sectors: [[2, 7], [1, 2], [6, 1]], anchor: true },
+  { id: 'hw-3dprint', label: '3D Printers & CNC Cutters', short: '3D Print / CNC', kind: 'hw', protocols: 'LAN MQTT · G-code', clasps: 90, sectors: [[2, 7], [1, 2], [4, 1]] },
+  { id: 'hw-vr', label: 'VR/AR Headsets & Mocap', short: 'VR / Mocap', kind: 'hw', protocols: 'OpenXR · NatNet UDP', clasps: 68, sectors: [[1, 6], [2, 3], [4, 1]] },
+  { id: 'hw-audio', label: 'Audio Consoles & Mics', short: 'Audio / Mics', kind: 'hw', protocols: 'Dante · OSC UDP', clasps: 76, sectors: [[1, 8], [3, 1]] },
+  { id: 'hw-cameras', label: 'Cinema & Studio Cameras', short: 'Cameras', kind: 'hw', protocols: 'Sony HTTP · RTSP', clasps: 96, sectors: [[1, 7], [2, 2], [4, 1]], anchor: true },
+  { id: 'hw-color', label: 'Colorimeters & Studio Lights', short: 'Color / Lights', kind: 'hw', protocols: 'DDC/CI · mDNS JSON', clasps: 64, sectors: [[1, 8], [2, 1]] },
+  { id: 'hw-consoles', label: 'Stream Deck & 3D Consoles', short: 'Macro Consoles', kind: 'hw', protocols: 'USB HID · 3DxWare', clasps: 72, sectors: [[1, 5], [2, 3], [3, 2]] },
+  { id: 'hw-tablets', label: 'Wacom, Ink & Field Tablets', short: 'Wacom / Tablets', kind: 'hw', protocols: 'Wacom IPC · USB HID', clasps: 74, sectors: [[1, 5], [4, 3], [2, 2]], anchor: true },
+  { id: 'hw-pos', label: 'POS, Kiosks & Smart Locks', short: 'POS / Access', kind: 'hw', protocols: 'Terminal SDK · OSDP', clasps: 66, sectors: [[5, 6], [0, 2], [6, 2]] },
+  { id: 'hw-zebra', label: 'Zebra & Thermal Printers', short: 'Zebra / Labels', kind: 'hw', protocols: 'ZPL 9100 · RFID', clasps: 78, sectors: [[5, 5], [4, 3], [6, 2]] },
+  { id: 'hw-mfps', label: 'Enterprise MFPs & Plotters', short: 'MFPs / Plotters', kind: 'hw', protocols: 'IPP · HPGL2', clasps: 70, sectors: [[2, 4], [0, 4], [5, 2]] },
+  { id: 'hw-conf', label: 'Conference & IP Phones', short: 'Conf / SIP', kind: 'hw', protocols: 'SIP · WebSocket', clasps: 58, sectors: [[0, 4], [5, 4], [4, 2]] },
+  { id: 'hw-scanners', label: 'Document & Check Scanners', short: 'Scanners', kind: 'hw', protocols: 'TWAIN · ISIS · eSCL', clasps: 84, sectors: [[0, 5], [5, 4], [4, 2]], anchor: true },
+];
+
+const HUB_INDEX = new Map(ATLAS_HUBS.map((h, idx) => [h.id, idx]));
+
+// Curated Hardware <-> Software clasp links (weight 1..5, primary sector)
+const RAW_CLASPS: [string, string, number, number][] = [
+  ['hw-scanners', 'sw-acrobat', 5, 0],
+  ['hw-scanners', 'sw-legal', 4, 0],
+  ['hw-scanners', 'sw-erp', 4, 5],
+  ['hw-scanners', 'sw-health', 3, 4],
+  ['hw-yubikey', 'sw-cyber', 5, 3],
+  ['hw-yubikey', 'sw-acrobat', 4, 0],
+  ['hw-yubikey', 'sw-devops', 4, 3],
+  ['hw-yubikey', 'sw-erp', 3, 5],
+  ['hw-net', 'sw-cyber', 5, 3],
+  ['hw-net', 'sw-devops', 4, 3],
+  ['hw-net', 'sw-scada', 3, 6],
+  ['hw-gpu', 'sw-python', 5, 3],
+  ['hw-gpu', 'sw-3d', 4, 1],
+  ['hw-gpu', 'sw-cad', 4, 2],
+  ['hw-gpu', 'sw-devops', 4, 3],
+  ['hw-gpu', 'sw-sql', 3, 3],
+  ['hw-gpu', 'sw-health', 3, 4],
+  ['hw-nas', 'sw-creative', 4, 1],
+  ['hw-nas', 'sw-audio', 4, 1],
+  ['hw-nas', 'sw-bim', 3, 2],
+  ['hw-nas', 'sw-legal', 3, 0],
+  ['hw-nas', 'sw-python', 3, 3],
+  ['hw-lab', 'sw-health', 5, 4],
+  ['hw-lab', 'sw-python', 4, 4],
+  ['hw-lab', 'sw-sql', 3, 4],
+  ['hw-lab', 'sw-legal', 2, 0],
+  ['hw-plc', 'sw-scada', 5, 6],
+  ['hw-plc', 'sw-erp', 3, 5],
+  ['hw-plc', 'sw-cad', 3, 2],
+  ['hw-plc', 'sw-python', 2, 3],
+  ['hw-drones', 'sw-gis', 5, 6],
+  ['hw-drones', 'sw-bim', 4, 2],
+  ['hw-drones', 'sw-procore', 3, 2],
+  ['hw-drones', 'sw-scada', 3, 6],
+  ['hw-survey', 'sw-gis', 5, 2],
+  ['hw-survey', 'sw-bim', 4, 2],
+  ['hw-survey', 'sw-scada', 3, 6],
+  ['hw-lidar', 'sw-bim', 5, 2],
+  ['hw-lidar', 'sw-cad', 4, 2],
+  ['hw-lidar', 'sw-gis', 4, 2],
+  ['hw-lidar', 'sw-3d', 3, 1],
+  ['hw-3dprint', 'sw-cad', 5, 2],
+  ['hw-3dprint', 'sw-3d', 4, 1],
+  ['hw-3dprint', 'sw-bim', 3, 2],
+  ['hw-3dprint', 'sw-health', 2, 4],
+  ['hw-vr', 'sw-3d', 5, 1],
+  ['hw-vr', 'sw-bim', 3, 2],
+  ['hw-vr', 'sw-cad', 3, 2],
+  ['hw-audio', 'sw-audio', 5, 1],
+  ['hw-audio', 'sw-creative', 3, 1],
+  ['hw-audio', 'sw-ads', 2, 1],
+  ['hw-cameras', 'sw-creative', 5, 1],
+  ['hw-cameras', 'sw-audio', 5, 1],
+  ['hw-cameras', 'sw-3d', 3, 1],
+  ['hw-cameras', 'sw-ads', 3, 1],
+  ['hw-color', 'sw-creative', 5, 1],
+  ['hw-color', 'sw-figma', 4, 1],
+  ['hw-color', 'sw-audio', 3, 1],
+  ['hw-consoles', 'sw-creative', 4, 1],
+  ['hw-consoles', 'sw-cad', 4, 2],
+  ['hw-consoles', 'sw-audio', 3, 1],
+  ['hw-consoles', 'sw-devops', 2, 3],
+  ['hw-tablets', 'sw-figma', 4, 1],
+  ['hw-tablets', 'sw-creative', 4, 1],
+  ['hw-tablets', 'sw-procore', 3, 2],
+  ['hw-tablets', 'sw-health', 3, 4],
+  ['hw-pos', 'sw-commerce', 5, 5],
+  ['hw-pos', 'sw-erp', 4, 5],
+  ['hw-pos', 'sw-crm', 3, 5],
+  ['hw-zebra', 'sw-commerce', 5, 5],
+  ['hw-zebra', 'sw-erp', 4, 5],
+  ['hw-zebra', 'sw-health', 3, 4],
+  ['hw-mfps', 'sw-bim', 4, 2],
+  ['hw-mfps', 'sw-acrobat', 4, 0],
+  ['hw-mfps', 'sw-office', 3, 5],
+  ['hw-conf', 'sw-crm', 3, 5],
+  ['hw-conf', 'sw-legal', 3, 0],
+  ['hw-conf', 'sw-office', 3, 5],
+];
+
+const CCX = 290;
+const CCY = 290;
+const R_ATTACH = 118;
+const R_IN = 120;
+const R_OUT = 132;
+const R_BAR_IN = 136;
+const R_BAR_MAX = 152;
+const R_BRACKET = 158;
+const R_LABEL = 166;
+const HALF_GAP = 0.065; // separation between Hardware (left) and Software (right)
 
 function polar(r: number, a: number) {
   return { x: CCX + r * Math.sin(a), y: CCY - r * Math.cos(a) };
 }
 
-function segAngle(i: number) {
-  return ((i + 0.5) / SEG_COUNT) * Math.PI * 2;
+function arcSegment(rIn: number, rOut: number, a0: number, a1: number) {
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  const p0 = polar(rOut, a0), p1 = polar(rOut, a1);
+  const p2 = polar(rIn, a1), p3 = polar(rIn, a0);
+  return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} L ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} Z`;
 }
 
-function ringSlice(i: number) {
-  const step = (Math.PI * 2) / SEG_COUNT;
-  const gap = step * 0.18;
-  const a0 = i * step + gap / 2;
-  const a1 = (i + 1) * step - gap / 2;
-  const p0 = polar(R_OUT, a0), p1 = polar(R_OUT, a1);
-  const p2 = polar(R_IN, a1), p3 = polar(R_IN, a0);
-  return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${R_OUT} ${R_OUT} 0 0 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} L ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} A ${R_IN} ${R_IN} 0 0 0 ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} Z`;
+function strokeArc(r: number, a0: number, a1: number) {
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  const p0 = polar(r, a0), p1 = polar(r, a1);
+  return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
 }
 
-function chordPath(i: number, j: number) {
-  const a = segAngle(i), b = segAngle(j);
-  const p1 = polar(R_ATTACH, a), p2 = polar(R_ATTACH, b);
-  const q1 = polar(R_ATTACH * 0.26, a), q2 = polar(R_ATTACH * 0.26, b);
-  return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} C ${q1.x.toFixed(1)} ${q1.y.toFixed(1)}, ${q2.x.toFixed(1)} ${q2.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-}
-
-const CHORDS: { i: number; j: number; color: string; opacity: number; width: number }[] = (() => {
-  let seed = 8675309;
-  const rnd = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const out: { i: number; j: number; color: string; opacity: number; width: number }[] = [];
-  const seen = new Set<string>();
-  for (let i = 0; i < SEG_COUNT; i++) {
-    for (let k = 0; k < 3; k++) {
-      const j = Math.floor(rnd() * SEG_COUNT);
-      if (j === i) continue;
-      const key = i < j ? `${i}:${j}` : `${j}:${i}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const sector = Math.floor(i / SEG_PER_SECTOR);
-      const sameSector = sector === Math.floor(j / SEG_PER_SECTOR);
-      const r = rnd();
-      out.push({
-        i, j,
-        color: ATLAS_SECTORS[sector].color,
-        opacity: sameSector ? 0.26 + r * 0.34 : 0.10 + r * 0.20,
-        width: sameSector ? 1 : 0.7,
-      });
-    }
-  }
-  return out;
+const HUB_SLOTS = (() => {
+  const span = Math.PI - HALF_GAP * 2;
+  const step = span / 21;
+  const pad = step * 0.14;
+  return ATLAS_HUBS.map((hub, idx) => {
+    const isHw = hub.kind === 'hw';
+    const local = isHw ? idx - 21 : idx;
+    const base = isHw ? Math.PI + HALF_GAP : HALF_GAP;
+    const a0 = base + local * step + pad / 2;
+    const a1 = base + (local + 1) * step - pad / 2;
+    const ac = (a0 + a1) / 2;
+    const totalW = hub.sectors.reduce((acc, [, w]) => acc + w, 0);
+    let cursor = a0;
+    const slices = hub.sectors.map(([sectorId, weight]) => {
+      const sa0 = cursor;
+      const sa1 = cursor + ((a1 - a0) * weight) / totalW;
+      cursor = sa1;
+      return {
+        sectorId,
+        color: ATLAS_SECTORS[sectorId].color,
+        d: arcSegment(R_IN, R_OUT, sa0, sa1),
+      };
+    });
+    const barScale = Math.min(1, Math.max(0.32, (hub.clasps - 48) / 76));
+    const barLen = (R_BAR_MAX - R_BAR_IN) * barScale;
+    let barCursor = R_BAR_IN;
+    const bars = hub.sectors.slice(0, 3).map(([sectorId, weight], bIdx, arr) => {
+      const sumTop = arr.reduce((acc, [, w]) => acc + w, 0);
+      const segLen = (barLen * weight) / sumTop;
+      const r0 = barCursor;
+      const r1 = barCursor + Math.max(1.8, segLen - 0.8);
+      barCursor += segLen;
+      return {
+        sectorId,
+        color: ATLAS_SECTORS[sectorId].color,
+        d: arcSegment(r0, r1, a0 + pad * 0.35, a1 - pad * 0.35),
+      };
+    });
+    const lp = polar(R_LABEL, ac);
+    return {
+      hub,
+      idx,
+      a0,
+      a1,
+      ac,
+      slices,
+      bars,
+      barTrack: arcSegment(R_BAR_IN, R_BAR_MAX, a0 + pad * 0.35, a1 - pad * 0.35),
+      highlightArc: strokeArc(R_OUT + 2.5, a0, a1),
+      labelX: lp.x,
+      labelY: lp.y,
+      rotation: (ac * 180) / Math.PI - 90,
+    };
+  });
 })();
 
-const SECTOR_TICKS = ATLAS_SECTORS.map((_, s) => {
-  const a = ((s * SEG_PER_SECTOR) / SEG_COUNT) * Math.PI * 2;
-  const p1 = polar(R_OUT + 1, a), p2 = polar(R_OUT + 8, a);
-  return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-});
-
-const SECTOR_LABELS = ATLAS_SECTORS.map((sector, idx) => {
-  const a = segAngle(idx * SEG_PER_SECTOR + (SEG_PER_SECTOR - 1) / 2);
-  const p = polar(R_OUT + 4, a);
-  return { ...sector, x: p.x, y: p.y, rotation: (a * 180) / Math.PI - 90 };
+const ATLAS_CHORDS = RAW_CLASPS.map(([fromId, toId, weight, sectorId]) => {
+  const i = HUB_INDEX.get(fromId) ?? 0;
+  const j = HUB_INDEX.get(toId) ?? 0;
+  const a = HUB_SLOTS[i].ac;
+  const b = HUB_SLOTS[j].ac;
+  const p1 = polar(R_ATTACH, a);
+  const p2 = polar(R_ATTACH, b);
+  const q1 = polar(R_ATTACH * 0.24, a);
+  const q2 = polar(R_ATTACH * 0.24, b);
+  return {
+    i,
+    j,
+    weight,
+    sectorId,
+    color: ATLAS_SECTORS[sectorId].color,
+    d: `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} C ${q1.x.toFixed(1)} ${q1.y.toFixed(1)}, ${q2.x.toFixed(1)} ${q2.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
+    baseOpacity: 0.07 + (weight / 5) * 0.23,
+    baseWidth: 0.55 + (weight / 5) * 1.1,
+  };
 });
 
 function ChordAtlas() {
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [hoveredHub, setHoveredHub] = useState<number | null>(null);
+  const [hoveredSector, setHoveredSector] = useState<number | null>(null);
+
+  const activeHubData = hoveredHub !== null ? ATLAS_HUBS[hoveredHub] : null;
+  const activeSectorData = hoveredSector !== null ? ATLAS_SECTORS[hoveredSector] : null;
+
+  const connectedHubs = new Set<number>();
+  if (hoveredHub !== null) {
+    connectedHubs.add(hoveredHub);
+    ATLAS_CHORDS.forEach((c) => {
+      if (c.i === hoveredHub) connectedHubs.add(c.j);
+      else if (c.j === hoveredHub) connectedHubs.add(c.i);
+    });
+  }
+
+  const partnerShorts = hoveredHub !== null
+    ? ATLAS_CHORDS
+        .filter((c) => c.i === hoveredHub || c.j === hoveredHub)
+        .sort((a, b) => b.weight - a.weight)
+        .slice(0, 3)
+        .map((c) => ATLAS_HUBS[c.i === hoveredHub ? c.j : c.i].short)
+    : [];
+
+  const swBracket = strokeArc(R_BRACKET, HALF_GAP, Math.PI - HALF_GAP);
+  const hwBracket = strokeArc(R_BRACKET, Math.PI + HALF_GAP, Math.PI * 2 - HALF_GAP);
+  const swTagPos = polar(R_IN - 9, Math.PI * 0.5);
+  const hwTagPos = polar(R_IN - 9, Math.PI * 1.5);
+
   return (
     <div className="w-full select-none">
-      <svg viewBox="0 0 540 540" className="mx-auto w-full" fill="none" aria-label="Circular chord diagram of 78 industries mapped in the Clasp Atlas">
+      <svg
+        viewBox="0 0 580 580"
+        className="mx-auto w-full"
+        fill="none"
+        aria-label="Circular Clasp Atlas diagram mapping 21 hardware hubs and 21 software hubs across 78 industries"
+      >
         <g className="atlas-rotor">
-          {/* faint guide rings */}
-          <circle cx={CCX} cy={CCY} r={R_OUT + 10} stroke="white" strokeOpacity="0.045" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          <circle cx={CCX} cy={CCY} r={R_IN - 12} stroke="white" strokeOpacity="0.035" strokeWidth="1" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+          {/* subtle guide rings & Hardware / Software axis */}
+          <circle cx={CCX} cy={CCY} r={R_BAR_MAX + 5} stroke="white" strokeOpacity="0.04" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <circle cx={CCX} cy={CCY} r={R_IN - 10} stroke="white" strokeOpacity="0.035" strokeWidth="1" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+          <line
+            x1={CCX}
+            y1={CCY - R_OUT - 14}
+            x2={CCX}
+            y2={CCY - R_IN + 12}
+            stroke="white"
+            strokeOpacity="0.24"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+          <line
+            x1={CCX}
+            y1={CCY + R_IN - 12}
+            x2={CCX}
+            y2={CCY + R_OUT + 14}
+            stroke="white"
+            strokeOpacity="0.24"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
 
-          {/* chords */}
-          <g>
-            {CHORDS.map((c, i) => (
-              <path
-                key={i}
-                d={chordPath(c.i, c.j)}
-                stroke={c.color}
-                strokeOpacity={c.opacity}
-                strokeWidth={c.width}
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </g>
+          {/* outer Hardware vs Software bracket rails */}
+          <path d={hwBracket} stroke="white" strokeOpacity="0.14" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <path d={swBracket} stroke="white" strokeOpacity="0.14" strokeWidth="1" vectorEffect="non-scaling-stroke" />
 
-          {/* industry ring segments */}
+          {/* inner hemisphere tags */}
+          <text
+            x={hwTagPos.x}
+            y={hwTagPos.y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            transform={`rotate(-90 ${hwTagPos.x} ${hwTagPos.y})`}
+            fontFamily="var(--font-mono)"
+            fontSize="7.5"
+            letterSpacing="2.2"
+            fill="white"
+            fillOpacity="0.34"
+          >
+            HARDWARE · 21
+          </text>
+          <text
+            x={swTagPos.x}
+            y={swTagPos.y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            transform={`rotate(90 ${swTagPos.x} ${swTagPos.y})`}
+            fontFamily="var(--font-mono)"
+            fontSize="7.5"
+            letterSpacing="2.2"
+            fill="white"
+            fillOpacity="0.34"
+          >
+            SOFTWARE · 21
+          </text>
+
+          {/* Hardware <-> Software chords */}
           <g>
-            {Array.from({ length: SEG_COUNT }, (_, i) => {
-              const sector = Math.floor(i / SEG_PER_SECTOR);
-              const active = hovered === sector;
+            {ATLAS_CHORDS.map((c, idx) => {
+              const isHubMatch = hoveredHub !== null && (c.i === hoveredHub || c.j === hoveredHub);
+              const isSectorMatch = hoveredSector !== null && c.sectorId === hoveredSector;
+              const isFiltering = hoveredHub !== null || hoveredSector !== null;
+              const highlighted = isHubMatch || isSectorMatch;
               return (
                 <path
-                  key={i}
-                  d={ringSlice(i)}
-                  fill={ATLAS_SECTORS[sector].color}
-                  fillOpacity={hovered === null ? (i % 3 === 0 ? 0.92 : 0.7) : active ? 1 : 0.2}
-                  className="cursor-help transition-opacity duration-150"
-                  onMouseEnter={() => setHovered(sector)}
-                  onMouseLeave={() => setHovered(null)}
+                  key={idx}
+                  d={c.d}
+                  stroke={highlighted ? c.color : '#FFFFFF'}
+                  strokeOpacity={isFiltering ? (highlighted ? 0.85 : 0.03) : c.baseOpacity}
+                  strokeWidth={highlighted ? Math.max(1.45, c.baseWidth * 1.2) : c.baseWidth}
+                  vectorEffect="non-scaling-stroke"
+                  className="transition-opacity duration-150"
                 />
               );
             })}
           </g>
 
-          {/* sector boundary ticks */}
-          <g stroke="white" strokeOpacity="0.22" strokeWidth="1" vectorEffect="non-scaling-stroke">
-            {SECTOR_TICKS.map((d, i) => <path key={i} d={d} />)}
+          {/* 42 segmented hub arcs + outward radial clasp-density bars */}
+          <g>
+            {HUB_SLOTS.map((slot) => {
+              const hubMatchesSector =
+                hoveredSector !== null && slot.hub.sectors.some(([sId]) => sId === hoveredSector);
+              const isHubConnected = hoveredHub !== null && connectedHubs.has(slot.idx);
+              const dimHub =
+                (hoveredHub !== null && !isHubConnected) ||
+                (hoveredSector !== null && !hubMatchesSector);
+
+              return (
+                <g
+                  key={slot.hub.id}
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHoveredHub(slot.idx)}
+                  onMouseLeave={() => setHoveredHub(null)}
+                >
+                  <path
+                    d={arcSegment(R_IN - 6, R_BAR_MAX + 4, slot.a0 - 0.01, slot.a1 + 0.01)}
+                    fill="transparent"
+                  />
+                  {/* density bar backing track */}
+                  <path
+                    d={slot.barTrack}
+                    fill="#18181b"
+                    fillOpacity={dimHub ? 0.25 : 0.85}
+                    className="transition-opacity duration-150"
+                  />
+                  {/* outward clasp-density bar segments */}
+                  {slot.bars.map((bar, bIdx) => {
+                    const segActive = hoveredSector === null || bar.sectorId === hoveredSector;
+                    return (
+                      <path
+                        key={bIdx}
+                        d={bar.d}
+                        fill={bar.color}
+                        fillOpacity={dimHub ? 0.14 : segActive ? 0.86 : 0.24}
+                        className="transition-opacity duration-150"
+                      />
+                    );
+                  })}
+                  {/* multi-color industry slices on the hub ring */}
+                  {slot.slices.map((slice, sIdx) => {
+                    const segActive = hoveredSector === null || slice.sectorId === hoveredSector;
+                    return (
+                      <path
+                        key={sIdx}
+                        d={slice.d}
+                        fill={slice.color}
+                        fillOpacity={dimHub ? 0.18 : segActive ? 0.94 : 0.22}
+                        className="transition-opacity duration-150"
+                      />
+                    );
+                  })}
+                  {/* Clasp Atlas style white outer ring on hovered/connected hub */}
+                  {isHubConnected && (
+                    <path
+                      d={slot.highlightArc}
+                      stroke="#FFFFFF"
+                      strokeOpacity={hoveredHub === slot.idx ? 0.95 : 0.5}
+                      strokeWidth={hoveredHub === slot.idx ? 1.5 : 1}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  )}
+                </g>
+              );
+            })}
           </g>
 
-          {/* sector labels — spokes projecting out from their segment */}
-          <g fontFamily="var(--font-mono)" fontSize="10" letterSpacing="0.25">
-            {SECTOR_LABELS.map((s, idx) => (
-              <text
-                key={s.name}
-                x={s.x}
-                y={s.y}
-                textAnchor="start"
-                dominantBaseline="central"
-                transform={`rotate(${s.rotation} ${s.x} ${s.y})`}
-                fill={s.color}
-                fillOpacity={hovered === null || hovered === idx ? 0.95 : 0.35}
-                className="cursor-help transition-opacity duration-150"
-                onMouseEnter={() => setHovered(idx)}
-                onMouseLeave={() => setHovered(null)}
-              >
-                {s.name}
+          {/* 14 anchor hub spoke labels (plus hovered hub & connected partners) */}
+          <g fontFamily="var(--font-mono)" fontSize="8.8" letterSpacing="0.2">
+            {HUB_SLOTS.filter(
+              (slot) => slot.hub.anchor || connectedHubs.has(slot.idx)
+            ).map((slot) => {
+              const isSelected = hoveredHub === slot.idx;
+              const isConnected = hoveredHub !== null && connectedHubs.has(slot.idx);
+              const matchesSector =
+                hoveredSector !== null && slot.hub.sectors.some(([sId]) => sId === hoveredSector);
+              const active =
+                (hoveredHub === null && hoveredSector === null) ||
+                isConnected ||
+                matchesSector;
+              const leadColor =
+                hoveredSector !== null && matchesSector
+                  ? ATLAS_SECTORS[hoveredSector].color
+                  : isSelected
+                    ? '#FFFFFF'
+                    : ATLAS_SECTORS[slot.hub.sectors[0][0]].color;
+              return (
+                <text
+                  key={slot.hub.id}
+                  x={slot.labelX}
+                  y={slot.labelY}
+                  textAnchor="start"
+                  dominantBaseline="central"
+                  transform={`rotate(${slot.rotation} ${slot.labelX} ${slot.labelY})`}
+                  fill={leadColor}
+                  fillOpacity={active ? (isSelected ? 1 : 0.85) : 0.22}
+                  className="cursor-pointer transition-opacity duration-150"
+                  onMouseEnter={() => setHoveredHub(slot.idx)}
+                  onMouseLeave={() => setHoveredHub(null)}
+                >
+                  {slot.hub.short}
+                </text>
+              );
+            })}
+          </g>
+        </g>
+
+        {/* stationary centre hub */}
+        <circle cx={CCX} cy={CCY} r="43" stroke="white" strokeOpacity="0.06" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <circle cx={CCX} cy={CCY} r="37" fill="#050506" stroke="white" strokeOpacity="0.16" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <g textAnchor="middle" dominantBaseline="central" className="pointer-events-none">
+          {activeHubData ? (
+            <>
+              <text x={CCX} y={CCY - 13} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.6" fill="#a1a1aa">
+                {activeHubData.kind === 'hw' ? 'HARDWARE' : 'SOFTWARE'}
               </text>
-            ))}
-          </g>
-
-          {/* centre hub */}
-          <circle cx={CCX} cy={CCY} r="31" fill="#050506" stroke="white" strokeOpacity="0.14" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          <circle cx={CCX} cy={CCY} r="36" stroke="white" strokeOpacity="0.05" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+              <text x={CCX} y={CCY + 1} fontFamily="var(--font-display)" fontSize="18" fontWeight="600" fill="#ffffff">
+                {activeHubData.clasps}
+              </text>
+              <text x={CCX} y={CCY + 15} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" fill="#71717a">
+                CLASPS
+              </text>
+            </>
+          ) : activeSectorData ? (
+            <>
+              <text x={CCX} y={CCY - 13} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" fill={activeSectorData.color}>
+                SECTOR
+              </text>
+              <text x={CCX} y={CCY + 1} fontFamily="var(--font-display)" fontSize="18" fontWeight="600" fill="#ffffff">
+                {activeSectorData.industries}
+              </text>
+              <text x={CCX} y={CCY + 15} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.2" fill="#71717a">
+                INDUSTRIES
+              </text>
+            </>
+          ) : (
+            <>
+              <text x={CCX} y={CCY - 13} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.5" fill="#71717a">
+                42 HUBS
+              </text>
+              <text x={CCX} y={CCY + 1} fontFamily="var(--font-display)" fontSize="18" fontWeight="600" fill="#f4f4f5">
+                78
+              </text>
+              <text x={CCX} y={CCY + 15} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.2" fill="#71717a">
+                INDUSTRIES
+              </text>
+            </>
+          )}
         </g>
       </svg>
-      <div className="flex h-6 items-start justify-center">
-        {hovered !== null && (
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0b0e]/95 px-3 py-1.5 font-mono text-[10px] shadow-lg backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: ATLAS_SECTORS[hovered].color }} />
-            <span className="text-zinc-200">{ATLAS_SECTORS[hovered].name}</span>
-            <span className="text-zinc-600">·</span>
-            <span className="text-zinc-400">{ATLAS_SECTORS[hovered].industries} industries</span>
-            <span className="text-zinc-600">·</span>
-            <span className="text-zinc-400">{ATLAS_SECTORS[hovered].industries * 20} clasps</span>
-          </div>
-        )}
+
+      {/* fixed-height live inspection readout + compact 7-sector key */}
+      <div className="mt-1 flex min-h-[56px] flex-col items-center justify-start gap-2.5">
+        <div className="flex min-h-[22px] items-center justify-center text-center font-mono text-[11px] text-zinc-400">
+          {activeHubData ? (
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-zinc-300">
+              <span className="text-white font-medium">{activeHubData.label}</span>
+              <span className="text-zinc-600">·</span>
+              <span>{activeHubData.clasps} clasps</span>
+              {partnerShorts.length > 0 && (
+                <>
+                  <span className="text-zinc-600">↔</span>
+                  <span className="text-zinc-400">{partnerShorts.join(', ')}</span>
+                </>
+              )}
+              <span className="text-zinc-600">·</span>
+              <span className="text-zinc-500">{activeHubData.protocols}</span>
+            </span>
+          ) : activeSectorData ? (
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-zinc-300">
+              <span className="h-2 w-2 rounded-[2px]" style={{ background: activeSectorData.color }} />
+              <span className="text-white font-medium">{activeSectorData.name}</span>
+              <span className="text-zinc-600">·</span>
+              <span>{activeSectorData.industries} industries</span>
+              <span className="text-zinc-600">·</span>
+              <span className="text-zinc-400">{activeSectorData.summary}</span>
+            </span>
+          ) : (
+            <span className="text-[10px] text-zinc-500">
+              21 hardware ↔ 21 software hubs · hover any node or sector to trace clasps
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-white/[0.06] pt-2.5">
+          {ATLAS_SECTORS.map((sector) => {
+            const dimmed = hoveredSector !== null && hoveredSector !== sector.id;
+            return (
+              <button
+                key={sector.id}
+                type="button"
+                onMouseEnter={() => setHoveredSector(sector.id)}
+                onMouseLeave={() => setHoveredSector(null)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] transition-opacity duration-150 ${
+                  dimmed ? 'opacity-35' : 'opacity-90 hover:opacity-100'
+                }`}
+              >
+                <span className="h-2 w-2 rounded-[2px]" style={{ background: sector.color }} />
+                <span className="text-zinc-300">{sector.name}</span>
+                <span className="text-zinc-600">{sector.industries}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -264,19 +685,19 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
       <div className="pointer-events-none absolute inset-0 grid-overlay" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
-        <div>
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 text-center sm:px-8">
+        <div className="flex max-w-3xl flex-col items-center">
           <h1 className="font-display font-semibold tracking-tight">
-            <span className="block text-5xl leading-[1.03] sm:text-6xl lg:text-[64px]">
+            <span className="block text-5xl leading-[1.03] sm:text-6xl lg:text-[68px]">
               Your Software.<br />Your Hardware.
             </span>
             <span className="mt-3 block text-2xl leading-[1.15] text-zinc-400 sm:text-3xl lg:text-[36px]">
               Your Intelligence.
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
             Run AI inside your local workflow — driving the apps, devices, and files already
             on your machine. Nothing proprietary leaves your workspace.
           </p>
@@ -284,11 +705,11 @@ function Hero() {
             href={ATLAS_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
           >
             Browse all 78 industries in the Clasp Atlas <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
               <span className="inline-flex items-center gap-2 rounded-[10px] bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-neutral-800">
                 Download ClaspOS <ArrowRight className="h-4 w-4" />
@@ -297,7 +718,7 @@ function Hero() {
           </div>
           <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Free to start</p>
         </div>
-        <div className="relative flex justify-center"><ChordAtlas /></div>
+        <div className="relative mt-10 flex w-full max-w-[460px] justify-center sm:max-w-[560px]"><ChordAtlas /></div>
       </div>
     </section>
   );

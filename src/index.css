@@ -30,7 +30,7 @@ body {
 
 .atlas-rotor {
   transform-box: view-box;
-  transform-origin: 260px 260px;
+  transform-origin: 290px 290px;
   animation: atlas-spin 120s linear infinite;
 }
 
