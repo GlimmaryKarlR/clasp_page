@@ -534,49 +534,6 @@ function ChordAtlas() {
             })}
           </g>
         </g>
-
-        {/* stationary centre hub */}
-        <circle cx={CCX} cy={CCY} r="43" stroke="white" strokeOpacity="0.06" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <circle cx={CCX} cy={CCY} r="37" fill="#050506" stroke="white" strokeOpacity="0.16" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <g textAnchor="middle" dominantBaseline="central" className="pointer-events-none">
-          {activeHubData ? (
-            <>
-              <text x={CCX} y={CCY - 13} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.6" fill="#a1a1aa">
-                {activeHubData.kind === 'hw' ? 'HARDWARE' : 'SOFTWARE'}
-              </text>
-              <text x={CCX} y={CCY + 1} fontFamily="var(--font-display)" fontSize="18" fontWeight="600" fill="#ffffff">
-                {activeHubData.clasps}
-              </text>
-              <text x={CCX} y={CCY + 15} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" fill="#71717a">
-                CLASPS
-              </text>
-            </>
-          ) : activeSectorData ? (
-            <>
-              <text x={CCX} y={CCY - 13} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" fill={activeSectorData.color}>
-                SECTOR
-              </text>
-              <text x={CCX} y={CCY + 1} fontFamily="var(--font-display)" fontSize="18" fontWeight="600" fill="#ffffff">
-                {activeSectorData.industries}
-              </text>
-              <text x={CCX} y={CCY + 15} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.2" fill="#71717a">
-                INDUSTRIES
-              </text>
-            </>
-          ) : (
-            <>
-              <text x={CCX} y={CCY - 13} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.5" fill="#71717a">
-                42 HUBS
-              </text>
-              <text x={CCX} y={CCY + 1} fontFamily="var(--font-display)" fontSize="18" fontWeight="600" fill="#f4f4f5">
-                78
-              </text>
-              <text x={CCX} y={CCY + 15} fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.2" fill="#71717a">
-                INDUSTRIES
-              </text>
-            </>
-          )}
-        </g>
       </svg>
 
       {/* fixed-height live inspection readout + compact 7-sector key */}
@@ -718,7 +675,7 @@ function Hero() {
           </div>
           <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Free to start</p>
         </div>
-        <div className="relative mt-10 flex w-full max-w-[460px] justify-center sm:max-w-[560px]"><ChordAtlas /></div>
+        <div className="relative mt-10 flex w-full max-w-[520px] justify-center sm:max-w-[660px]"><ChordAtlas /></div>
       </div>
     </section>
   );
