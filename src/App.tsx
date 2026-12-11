@@ -644,20 +644,14 @@ function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
       <div className="pointer-events-none absolute inset-0 grid-overlay" />
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 text-center sm:px-8">
-        <div className="flex max-w-3xl flex-col items-center">
-          <h1 className="font-display font-semibold tracking-tight">
-            <span className="block text-5xl leading-[1.03] sm:text-6xl lg:text-[68px]">
-              Your workflows stay yours.
-            </span>
-            <span className="mt-3 block text-2xl leading-[1.15] text-zinc-400 sm:text-3xl lg:text-[36px]">
-              Local AI. On-prem control. Company-wide context.
-            </span>
+      <div className="relative flex w-full flex-col items-center px-5 text-center sm:px-8">
+        <div className="flex w-full flex-col items-center">
+          <h1 className="w-full font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[64px]">
+            AI that never leaves your perimeter.
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            ClaspOS runs intelligence inside your workspace — coordinating the software, hardware,
-            and lessons your company already trusts. Regulated work stays isolated; nothing
-            proprietary goes to a frontier lab.
+          <p className="mt-6 w-full text-base leading-relaxed text-zinc-400 sm:text-lg">
+            AI for your workflows and local applications. Integrate company-wide context into
+            existing workflows with kernel isolation that keeps regulated data out of frontier labs.
           </p>
           <a
             href={ATLAS_URL}
