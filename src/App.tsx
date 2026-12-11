@@ -273,12 +273,12 @@ function Hero() {
               Your Software.<br />Your Hardware.
             </span>
             <span className="mt-3 block text-2xl leading-[1.15] text-zinc-400 sm:text-3xl lg:text-[36px]">
-              Local Ai In Your Workflow.
+              Your Intelligence.
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Control your software, shop hardware, or office network from your local workspace.
-            Run it all from your phone, without leaking proprietary data to frontier labs.
+            Run AI inside your local workflow — driving the apps, devices, and files already
+            on your machine. Nothing proprietary leaves your workspace.
           </p>
           <a
             href={ATLAS_URL}
@@ -295,7 +295,7 @@ function Hero() {
               </span>
             </a>
           </div>
-          <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Clasp Mobile · Free to start</p>
+          <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Free to start</p>
         </div>
         <div className="relative flex justify-center"><ChordAtlas /></div>
       </div>
