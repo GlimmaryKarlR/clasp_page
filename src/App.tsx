@@ -15,6 +15,7 @@ const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/release
 const NAV = [
   { label: 'Platform', href: '#platform' },
   { label: 'Regulated Data', href: '#regulated-data' },
+  { label: 'Clasp Native', href: '#kernel' },
   { label: 'Releases', href: RELEASES_PAGE },
   { label: 'Download', href: '#download' },
 ];
@@ -504,6 +505,83 @@ function RegulatedData() {
   );
 }
 
+const NATIVE_FEATURES = [
+  {
+    icon: Cpu,
+    tag: 'The kernel',
+    title: 'Two policies, one core.',
+    body: 'REGULATED is private, non-egress, and audited. UNREGULATED is shareable over an encrypted agent mesh. Each layer carries 39 industries — 78 in total — and an industry cannot cross layers.',
+  },
+  {
+    icon: Terminal,
+    tag: 'ClaspLLM',
+    title: 'A tiny model with a hard limit.',
+    body: 'A transformer written from scratch in pure Rust. No downloaded weights, a fixed 127-token vocabulary, and bounded control-token output. It knows which policy layer is active and routes CLASP intents inside that layer.',
+  },
+  {
+    icon: ShieldCheck,
+    tag: 'Root of trust',
+    title: 'Identity you can verify.',
+    body: 'Boot hash, capability seals, and workload identity use a canonical pure-Rust quantum hash with a byte-identical Python reference. REGULATED processes carry HMAC attestations keyed from the local Keychain — never your browser — plus a hash-chained audit trail.',
+  },
+  {
+    icon: Lock,
+    tag: 'Airlock',
+    title: 'A one-way diode.',
+    body: 'A regulated agent can pass typed, allowlisted aggregate summaries to the unregulated mesh — never raw records, free text, or capabilities. Quota-limited, audited on both sides, and off by default.',
+  },
+];
+
+function NativeKernel() {
+  return (
+    <section id="kernel" className="relative border-t border-white/[0.06] py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-3xl">
+          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Clasp Native</div>
+          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            The kernel is in your chat bar.
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-zinc-400">
+            Type <span className="font-mono text-emerald-300">@ClaspKernel</span> in the main ClaspOS input and it becomes a command line. Replies land inline in the conversation, tagged <span className="font-mono text-emerald-300">&lt;shell&gt;</span> — no separate window, no context switch.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {NATIVE_FEATURES.map((f) => {
+            const Icon = f.icon;
+            return (
+              <div key={f.tag} className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition-colors hover:border-white/20">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  <Icon className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.6} /> {f.tag}
+                </div>
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{f.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">{f.body}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+          <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+            <Terminal className="h-3.5 w-3.5" /> shell · inline chat
+          </div>
+          <pre className="kernel-scroll overflow-x-auto bg-black/40 px-5 py-5 font-mono text-[11px] leading-6 text-emerald-300">{`@ClaspKernel
+UNREGULATED:graphic_design> MODE R
+REGULATED:healthcare> INDUSTRY lending
+REGULATED:lending> CLASP patient
+REGULATED:lending> AUDIT
+REGULATED:lending> VERIFY
+REGULATED:lending> exit`}</pre>
+        </div>
+
+        <p className="mt-6 text-sm leading-relaxed text-zinc-500">
+          Built for macOS, Windows, Linux, Android, WASI edge runtimes, and a bare-metal UEFI application. The VM serial console is the next transport behind the same chat interface — the experience does not change when the kernel moves into a virtual machine.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 const RELEASES = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v0.8.0';
 const MOBILE_APK = 'https://github.com/GlimmaryKarlR/ClaspOsMobile-Releases/releases/download/v0.1.3/ClaspMobile-0.1.3-android.apk';
 const DOWNLOADS = [
@@ -656,6 +734,7 @@ export default function App() {
         <Stats />
         <Platform />
         <RegulatedData />
+        <NativeKernel />
         <Download />
       </main>
       <Footer />
