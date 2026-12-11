@@ -648,15 +648,16 @@ function Hero() {
         <div className="flex max-w-3xl flex-col items-center">
           <h1 className="font-display font-semibold tracking-tight">
             <span className="block text-5xl leading-[1.03] sm:text-6xl lg:text-[68px]">
-              Your Software.<br />Your Hardware.
+              Your workflows stay yours.
             </span>
             <span className="mt-3 block text-2xl leading-[1.15] text-zinc-400 sm:text-3xl lg:text-[36px]">
-              Your Intelligence.
+              Local AI. On-prem control. Company-wide context.
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Run AI inside your local workflow — driving the apps, devices, and files already
-            on your machine. Nothing proprietary leaves your workspace.
+            ClaspOS runs intelligence inside your workspace — coordinating the software, hardware,
+            and lessons your company already trusts. Regulated work stays isolated; nothing
+            proprietary goes to a frontier lab.
           </p>
           <a
             href={ATLAS_URL}
