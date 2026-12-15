@@ -14,14 +14,24 @@ const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/release
 
 const NAV = [
   { label: 'Platform', href: '#platform' },
-  { label: 'Regulated Data', href: '#regulated-data' },
+  { label: 'Confidential Data', href: '#confidential-data' },
   { label: 'Clasp Native', href: '#kernel' },
   { label: 'Releases', href: RELEASES_PAGE },
   { label: 'Download', href: '#download' },
 ];
 
-const STATS = [
-  { value: '78', label: 'Industries mapped', note: 'Domain rules, standards, and workflows preloaded.' },
+const STATS: {
+  value: string;
+  label: string;
+  note: string;
+  link?: { label: string; href: string };
+}[] = [
+  {
+    value: '78',
+    label: 'Industries mapped',
+    note: 'Domain rules, standards, and workflows preloaded.',
+    link: { label: 'Browse all 78 industries in the Clasp Atlas', href: ATLAS_URL },
+  },
   { value: '1,560+', label: 'Clasped devices & apps', note: 'Software hooks and local hardware protocols.' },
   { value: '42', label: 'Baseline hubs', note: 'Ready-to-run industry starter stacks.' },
   { value: '10+', label: 'Model providers', note: 'Local open models or Bring Your Own Cloud.' },
@@ -342,7 +352,7 @@ function ChordAtlas() {
     <div className="w-full select-none">
       <svg
         viewBox="0 0 580 580"
-        className="mx-auto w-full"
+        className="mx-auto w-full max-w-[520px] sm:max-w-[660px]"
         fill="none"
         aria-label="Circular Clasp Atlas diagram mapping 21 hardware hubs and 21 software hubs across 78 industries"
       >
@@ -536,9 +546,9 @@ function ChordAtlas() {
         </g>
       </svg>
 
-      {/* fixed-height live inspection readout + compact 7-sector key */}
-      <div className="mt-1 flex min-h-[56px] flex-col items-center justify-start gap-2.5">
-        <div className="flex min-h-[22px] items-center justify-center text-center font-mono text-[11px] text-zinc-400">
+      {/* fixed-height live inspection readout + full-bleed 7-sector key */}
+      <div className="mt-1 flex w-full flex-col items-center justify-start gap-2">
+        <div className="flex min-h-[22px] w-full items-center justify-center text-center font-mono text-[11px] text-zinc-400">
           {activeHubData ? (
             <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-zinc-300">
               <span className="text-white font-medium">{activeHubData.label}</span>
@@ -562,14 +572,10 @@ function ChordAtlas() {
               <span className="text-zinc-600">·</span>
               <span className="text-zinc-400">{activeSectorData.summary}</span>
             </span>
-          ) : (
-            <span className="text-[10px] text-zinc-500">
-              21 hardware ↔ 21 software hubs · hover any node or sector to trace clasps
-            </span>
-          )}
+          ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-white/[0.06] pt-2.5">
+        <div className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1.5 md:flex-nowrap">
           {ATLAS_SECTORS.map((sector) => {
             const dimmed = hoveredSector !== null && hoveredSector !== sector.id;
             return (
@@ -578,7 +584,7 @@ function ChordAtlas() {
                 type="button"
                 onMouseEnter={() => setHoveredSector(sector.id)}
                 onMouseLeave={() => setHoveredSector(null)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] transition-opacity duration-150 ${
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap font-mono text-[10px] transition-opacity duration-150 ${
                   dimmed ? 'opacity-35' : 'opacity-90 hover:opacity-100'
                 }`}
               >
@@ -647,20 +653,11 @@ function Hero() {
       <div className="relative flex w-full flex-col items-center px-5 text-center sm:px-8">
         <div className="flex w-full flex-col items-center">
           <h1 className="w-full font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[64px]">
-            AI that never leaves your perimeter.
+            The operating system for agentic clusters.
           </h1>
           <p className="mt-6 w-full text-base leading-relaxed text-zinc-400 sm:text-lg">
-            AI for your workflows and local applications. Integrate company-wide context into
-            existing workflows with kernel isolation that keeps regulated data out of frontier labs.
+            Schedule, route, and isolate agent clusters for confidential data on your existing stack.
           </p>
-          <a
-            href={ATLAS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
-          >
-            Browse all 78 industries in the Clasp Atlas <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
               <span className="inline-flex items-center gap-2 rounded-[10px] bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-neutral-800">
@@ -668,9 +665,9 @@ function Hero() {
               </span>
             </a>
           </div>
-          <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Free to start</p>
+          <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux</p>
         </div>
-        <div className="relative mt-10 flex w-full max-w-[520px] justify-center sm:max-w-[660px]"><ChordAtlas /></div>
+        <div className="relative mt-10 flex w-full justify-center"><ChordAtlas /></div>
       </div>
     </section>
   );
@@ -685,6 +682,16 @@ function Stats() {
             <div className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</div>
             <div className="mt-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400">{s.label}</div>
             <p className="mt-2 max-w-[240px] text-[11px] leading-relaxed text-zinc-600">{s.note}</p>
+            {s.link && (
+              <a
+                href={s.link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1 text-[11px] text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
+              >
+                {s.link.label} <ArrowUpRight className="h-3 w-3 shrink-0" />
+              </a>
+            )}
           </div>
         ))}
       </div>
@@ -762,7 +769,7 @@ function Platform() {
       <div className="max-w-3xl">
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">The platform</div>
         <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          One mind across your software,<br />hardware, and phone.
+          AI in your workflow.<br />Not you in AI’s wake.
         </h2>
         <p className="mt-5 text-base leading-relaxed text-zinc-400">
           ClaspOS gathers your existing software, local Wi-Fi hardware, and AI models into one
@@ -790,18 +797,18 @@ const WORKFLOW_TIERS = [
   {
     icon: Lock,
     seat: 'Free Seat',
-    title: 'Unregulated Workflows',
+    title: 'General Workflows',
     summary: 'For everyday engineering, software, design, and general automation with non-sensitive data.',
     items: [
       { label: '38 general domains', detail: 'CAD/CAM, software, data science, media, retail, and agriculture.' },
-      { label: '15 free starter runs', detail: 'Run multi-agent clusters locally out of the box.' },
-      { label: 'Hard session boundary', detail: 'Regulated industries, redaction, and Vector Cache stay locked so sensitive work never mixes into general sessions.' },
+      { label: 'Encrypted agent mesh', detail: 'Schedule multi-agent clusters across local hardware, desktop apps, and open models out of the box.' },
+      { label: 'Hard session boundary', detail: 'Confidential industries, redaction, and Vector Cache stay locked so sensitive work never mixes into general sessions.' },
     ],
   },
   {
     icon: ShieldCheck,
     seat: 'Pro Seat',
-    title: 'Regulated Workflows',
+    title: 'Confidential Workflows',
     summary: 'For PHI, financial records, legal privilege, government, defense, and safety-critical ops.',
     items: [
       { label: 'All 78 domains unlocked', detail: 'Adds healthcare, biotech, banking, legal, cyber, aerospace, and compliance.' },
@@ -812,12 +819,12 @@ const WORKFLOW_TIERS = [
   },
 ];
 
-function RegulatedData() {
+function ConfidentialData() {
   return (
-    <section id="regulated-data" className="relative border-y border-white/[0.06] bg-white/[0.015] py-24 sm:py-32">
+    <section id="confidential-data" className="relative border-y border-white/[0.06] bg-white/[0.015] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Regulated Data</div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Confidential Data</div>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
             AI that never phones home.
           </h2>
@@ -1089,7 +1096,7 @@ function Footer() {
         <div className="flex items-center gap-3"><Logo size={24} /><span className="font-display text-sm font-semibold">ClaspOS</span><span className="font-mono text-[10px] text-zinc-600">© 2026</span></div>
         <div className="flex items-center gap-6 font-mono text-[10px] text-zinc-600">
           <a href="#platform" className="hover:text-zinc-300">Platform</a>
-          <a href="#regulated-data" className="hover:text-zinc-300">Regulated Data</a>
+          <a href="#confidential-data" className="hover:text-zinc-300">Confidential Data</a>
           <a href="#download" className="hover:text-zinc-300">Download</a>
           <a href={RELEASES_PAGE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-300">Releases <ArrowUpRight className="h-3 w-3" /></a>
         </div>
@@ -1106,7 +1113,7 @@ export default function App() {
         <Hero />
         <Stats />
         <Platform />
-        <RegulatedData />
+        <ConfidentialData />
         <NativeKernel />
         <Download />
       </main>
