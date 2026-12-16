@@ -656,7 +656,7 @@ function Hero() {
             The operating system for agentic clusters.
           </h1>
           <p className="mt-6 w-full text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Schedule, route, and isolate agent clusters for confidential data on your existing stack.
+            Schedule, route, and isolate agent clusters for confidential data on your existing stack — natively or inside a virtual machine.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
@@ -665,7 +665,7 @@ function Hero() {
               </span>
             </a>
           </div>
-          <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux</p>
+          <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Virtual Machine</p>
         </div>
         <div className="relative mt-10 flex w-full justify-center"><ChordAtlas /></div>
       </div>
