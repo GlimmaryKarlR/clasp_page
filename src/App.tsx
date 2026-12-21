@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Cpu, Download as DownloadIcon, ArrowRight, ArrowUpRight, Github, Menu, X, Check,
   Monitor, Command, AppWindow, CircleDot, TerminalSquare,
-  ShieldCheck, Lock, Smartphone, Layers3, Copy, Terminal,
+  ShieldCheck, Lock, Smartphone, Layers3, Copy, Terminal, ChevronDown,
 } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
@@ -912,7 +912,66 @@ const NATIVE_FEATURES = [
   },
 ];
 
+const KERNEL_COMMAND_GROUPS = [
+  {
+    title: 'Session & policy',
+    commands: [
+      { cmd: 'HELP (or ?)', desc: 'Show the command list' },
+      { cmd: 'MODE R|U', desc: 'Switch regulated / unregulated layer (also MODE REGULATED / MODE UNREGULATED)' },
+      { cmd: 'INDUSTRY [id]', desc: 'With no argument: show the active industry and list choices in this layer. With an id: select that industry' },
+      { cmd: 'CLEAR', desc: 'Print a blank line' },
+      { cmd: 'EXIT (or QUIT)', desc: 'Halt the kernel' },
+    ],
+  },
+  {
+    title: 'Agents & processes',
+    commands: [
+      { cmd: 'CLASP [name]', desc: 'Initiate a clasp — spawn an agent process (default name agent)' },
+      { cmd: 'PS', desc: 'List processes visible in the active policy layer, with PID, state, identity, frames, attestation' },
+      { cmd: 'RUN <pid>', desc: 'Run a process' },
+      { cmd: 'DONE <pid>', desc: 'Finish a process' },
+      { cmd: 'CAPS', desc: 'List capabilities of processes in this layer' },
+    ],
+  },
+  {
+    title: 'Manual clasp (robot-to-robot)',
+    commands: [
+      { cmd: 'IDENTITY (aliases PHOTONIC, NUMBER)', desc: 'Print your quantum-hash photonic number, e.g. PHX-3EZN-SPQA-WM7A-MNV8' },
+      { cmd: 'LINK <PHX-number>', desc: 'Establish a manual clasp to a peer. UNREGULATED only — REGULATED has no sharing/egress' },
+      { cmd: 'LINKS', desc: 'List established manual clasps with peer + shared-key fingerprint' },
+      { cmd: 'UNLINK <PHX-number>', desc: 'Release a clasp' },
+      { cmd: 'SEND <PHX-number> <message>', desc: 'Seal a message for a clasped peer (SHA-256 keystream + encrypt-then-MAC tag)' },
+      { cmd: 'OPEN <PHX-number> <sealed>', desc: 'Verify the tag and open a sealed message' },
+    ],
+  },
+  {
+    title: 'Kernel internals',
+    commands: [
+      { cmd: 'TICK', desc: 'Advance one scheduler timer quantum' },
+      { cmd: 'IRQ <type>', desc: 'Inject + service timer, spawn, airlock, or shutdown' },
+      { cmd: 'MEM', desc: 'Frame usage and isolation summary' },
+      { cmd: 'AUDIT', desc: 'List audit entries (hash chain)' },
+      { cmd: 'VERIFY', desc: 'Verify the audit MAC chain (requires a loaded attestation key)' },
+    ],
+  },
+  {
+    title: 'Intelligence & transfer',
+    commands: [
+      { cmd: 'LLM <prompt>', desc: 'Ask the tiny bounded, policy-aware ClaspLLM. With no prompt: show model info' },
+      { cmd: 'AIRLOCK <from-pid> <to-pid> <kind:value> [approved]', desc: 'One-way REGULATED → UNREGULATED typed summary transfer. kind:value = count:0-10|10-100|100+, risk:low|medium|high, trend:up|down|flat. Add approved for sensitive industries (hosted: needs CLASP_AIRLOCK=1)' },
+    ],
+  },
+  {
+    title: 'UEFI-only',
+    commands: [
+      { cmd: 'FIRMWARE', desc: 'Show UEFI firmware vendor, revision, and the canonical firmware identity digest used by Photon V2 pairing' },
+    ],
+  },
+];
+
 function NativeKernel() {
+  const [commandsOpen, setCommandsOpen] = useState(false);
+
   return (
     <section id="kernel" className="relative border-t border-white/[0.06] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -942,16 +1001,79 @@ function NativeKernel() {
         </div>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
-          <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-            <Terminal className="h-3.5 w-3.5" /> shell · inline chat
-          </div>
-          <pre className="kernel-scroll overflow-x-auto bg-black/40 px-5 py-5 font-mono text-[11px] leading-6 text-emerald-300">{`@ClaspKernel
+          <button
+            type="button"
+            onClick={() => setCommandsOpen((v) => !v)}
+            aria-expanded={commandsOpen}
+            className={`flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left font-mono text-sm uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:bg-white/[0.03] hover:text-white sm:text-base ${
+              commandsOpen ? 'border-b border-white/[0.06]' : ''
+            }`}
+          >
+            <span className="flex items-center gap-3 font-medium">
+              <Terminal className="h-4 w-4 text-zinc-400 sm:h-5 sm:w-5" />
+              Commands Available
+            </span>
+            <span className="flex items-center gap-2.5 text-zinc-500">
+              <span className="hidden text-xs tracking-[0.12em] sm:inline">23 commands + UEFI</span>
+              <ChevronDown
+                className={`h-5 w-5 transition-transform duration-200 ${commandsOpen ? 'rotate-180' : ''}`}
+              />
+            </span>
+          </button>
+
+          {commandsOpen && (
+            <div>
+              <pre className="kernel-scroll overflow-x-auto border-b border-white/[0.06] bg-black/40 px-5 py-5 font-mono text-[11px] leading-6 text-emerald-300">{`@ClaspKernel
 UNREGULATED:graphic_design> MODE R
 REGULATED:healthcare> INDUSTRY lending
 REGULATED:lending> CLASP patient
 REGULATED:lending> AUDIT
 REGULATED:lending> VERIFY
 REGULATED:lending> exit`}</pre>
+
+              <div className="space-y-6 px-5 py-6 sm:px-6">
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  All commands are now identical in both shells (hosted and UEFI/VM), since they share one dispatcher. Here is the complete list — 23 commands, plus aliases and one UEFI-only command.
+                </p>
+
+                <div className="space-y-6">
+                  {KERNEL_COMMAND_GROUPS.map((group) => (
+                    <div key={group.title}>
+                      <h3 className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                        {group.title}
+                      </h3>
+                      <div className="overflow-x-auto rounded-xl border border-white/[0.06] bg-black/30">
+                        <table className="w-full min-w-[520px] border-collapse text-left text-xs">
+                          <thead>
+                            <tr className="border-b border-white/[0.06] font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                              <th className="w-[38%] px-4 py-2.5 font-medium">Command</th>
+                              <th className="px-4 py-2.5 font-medium">Description</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/[0.04]">
+                            {group.commands.map((item) => (
+                              <tr key={item.cmd} className="align-top">
+                                <td className="px-4 py-2.5 font-mono text-[11px] text-emerald-300">
+                                  {item.cmd}
+                                </td>
+                                <td className="px-4 py-2.5 leading-relaxed text-zinc-400">
+                                  {item.desc}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-zinc-500">
+                  <span className="font-medium text-zinc-400">Notes:</span> verbs are case-insensitive; arguments are case-preserving (important for photonic numbers). <span className="font-mono text-zinc-400">HELP</span> in the UEFI shell also appends the <span className="font-mono text-zinc-400">FIRMWARE</span> line. The canonical verb set is maintained in <span className="font-mono text-zinc-400">src/commands.rs</span> (<span className="font-mono text-zinc-400">COMMAND_VERBS</span>), with a test asserting <span className="font-mono text-zinc-400">HELP</span> lists every one.
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
         <p className="mt-6 text-sm leading-relaxed text-zinc-500">
