@@ -963,7 +963,7 @@ REGULATED:lending> exit`}</pre>
 }
 
 const RELEASES = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/releases/download/v0.9.0';
-const MOBILE_APK = 'https://github.com/GlimmaryKarlR/ClaspOsMobile-Releases/releases/download/v0.1.5/ClaspMobile-0.1.5-android.apk';
+const MOBILE_APK = 'https://github.com/GlimmaryKarlR/ClaspOsMobile-Releases/releases/download/v0.1.6/ClaspMobile-0.1.6-android.apk';
 const DOWNLOADS = [
   { label: 'macOS · Apple Silicon', file: `${RELEASES}/ClaspOs-0.9.0-mac-applesilicon.dmg`, icon: Command, note: 'M1 / M2 / M3 / M4' },
   { label: 'macOS · Intel', file: `${RELEASES}/ClaspOs-0.9.0-mac-intel.dmg`, icon: Monitor, note: 'x86_64' },
