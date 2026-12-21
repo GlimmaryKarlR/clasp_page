@@ -916,55 +916,57 @@ const KERNEL_COMMAND_GROUPS = [
   {
     title: 'Session & policy',
     commands: [
-      { cmd: 'HELP (or ?)', desc: 'Show the command list' },
-      { cmd: 'MODE R|U', desc: 'Switch regulated / unregulated layer (also MODE REGULATED / MODE UNREGULATED)' },
-      { cmd: 'INDUSTRY [id]', desc: 'With no argument: show the active industry and list choices in this layer. With an id: select that industry' },
-      { cmd: 'CLEAR', desc: 'Print a blank line' },
-      { cmd: 'EXIT (or QUIT)', desc: 'Halt the kernel' },
+      { cmd: 'HELP (or ?)', desc: 'Show this list' },
+      { cmd: 'MODE R|U', desc: 'Switch regulated / unregulated layer (MODE REGULATED / MODE UNREGULATED also work)' },
+      { cmd: 'INDUSTRY [id]', desc: "No arg: show current industry and list this layer's choices. With id: select it" },
+      { cmd: 'CLEAR', desc: 'Blank line' },
+      { cmd: 'EXIT (or QUIT)', desc: 'Halt' },
     ],
   },
   {
     title: 'Agents & processes',
     commands: [
-      { cmd: 'CLASP [name]', desc: 'Initiate a clasp — spawn an agent process (default name agent)' },
-      { cmd: 'PS', desc: 'List processes visible in the active policy layer, with PID, state, identity, frames, attestation' },
+      { cmd: 'CLASP [name]', desc: 'Spawn an agent (default name agent)' },
+      { cmd: 'PS', desc: 'List processes in this layer: PID, state, identity, frames, attestation' },
       { cmd: 'RUN <pid>', desc: 'Run a process' },
       { cmd: 'DONE <pid>', desc: 'Finish a process' },
       { cmd: 'CAPS', desc: 'List capabilities of processes in this layer' },
     ],
   },
   {
-    title: 'Manual clasp (robot-to-robot)',
+    title: 'Manual clasp — robot-to-robot',
     commands: [
       { cmd: 'IDENTITY (aliases PHOTONIC, NUMBER)', desc: 'Print your quantum-hash photonic number, e.g. PHX-3EZN-SPQA-WM7A-MNV8' },
-      { cmd: 'LINK <PHX-number>', desc: 'Establish a manual clasp to a peer. UNREGULATED only — REGULATED has no sharing/egress' },
-      { cmd: 'LINKS', desc: 'List established manual clasps with peer + shared-key fingerprint' },
+      { cmd: 'LINK <PHX-number>', desc: 'Establish a manual clasp (UNREGULATED only)' },
+      { cmd: 'LINKS', desc: 'List established clasps with peer + shared-key fingerprint' },
       { cmd: 'UNLINK <PHX-number>', desc: 'Release a clasp' },
-      { cmd: 'SEND <PHX-number> <message>', desc: 'Seal a message for a clasped peer (SHA-256 keystream + encrypt-then-MAC tag)' },
+      { cmd: 'IMPORT <numbers>', desc: 'Bulk-clasp from inline TXT/CSV/JSON text' },
+      { cmd: 'LOAD <path>', desc: 'Bulk-clasp from a file (hosted shell; UEFI has no filesystem)' },
+      { cmd: 'SEND <PHX-number> <message>', desc: 'Seal a message over a clasp' },
       { cmd: 'OPEN <PHX-number> <sealed>', desc: 'Verify the tag and open a sealed message' },
     ],
   },
   {
     title: 'Kernel internals',
     commands: [
-      { cmd: 'TICK', desc: 'Advance one scheduler timer quantum' },
-      { cmd: 'IRQ <type>', desc: 'Inject + service timer, spawn, airlock, or shutdown' },
+      { cmd: 'TICK', desc: 'Advance one scheduler quantum' },
+      { cmd: 'IRQ <type>', desc: 'Inject + service timer, spawn, airlock, shutdown' },
       { cmd: 'MEM', desc: 'Frame usage and isolation summary' },
       { cmd: 'AUDIT', desc: 'List audit entries (hash chain)' },
-      { cmd: 'VERIFY', desc: 'Verify the audit MAC chain (requires a loaded attestation key)' },
+      { cmd: 'VERIFY', desc: 'Verify the audit MAC chain (needs an attestation key)' },
     ],
   },
   {
     title: 'Intelligence & transfer',
     commands: [
-      { cmd: 'LLM <prompt>', desc: 'Ask the tiny bounded, policy-aware ClaspLLM. With no prompt: show model info' },
-      { cmd: 'AIRLOCK <from-pid> <to-pid> <kind:value> [approved]', desc: 'One-way REGULATED → UNREGULATED typed summary transfer. kind:value = count:0-10|10-100|100+, risk:low|medium|high, trend:up|down|flat. Add approved for sensitive industries (hosted: needs CLASP_AIRLOCK=1)' },
+      { cmd: 'LLM <prompt>', desc: 'Ask the tiny bounded, policy-aware ClaspLLM; no prompt shows model info' },
+      { cmd: 'AIRLOCK <from-pid> <to-pid> <kind:value> [approved]', desc: 'One-way REGULATED → UNREGULATED typed summary transfer: count:0-10|10-100|100+, risk:low|medium|high, trend:up|down|flat; approved for sensitive industries' },
     ],
   },
   {
     title: 'UEFI-only',
     commands: [
-      { cmd: 'FIRMWARE', desc: 'Show UEFI firmware vendor, revision, and the canonical firmware identity digest used by Photon V2 pairing' },
+      { cmd: 'FIRMWARE', desc: 'UEFI vendor, revision, and canonical identity digest used by Photon V2 pairing' },
     ],
   },
 ];
@@ -1014,7 +1016,7 @@ function NativeKernel() {
               Commands Available
             </span>
             <span className="flex items-center gap-2.5 text-zinc-500">
-              <span className="hidden text-xs tracking-[0.12em] sm:inline">23 commands + UEFI</span>
+              <span className="hidden text-xs tracking-[0.12em] sm:inline">25 commands + UEFI</span>
               <ChevronDown
                 className={`h-5 w-5 transition-transform duration-200 ${commandsOpen ? 'rotate-180' : ''}`}
               />
@@ -1033,7 +1035,7 @@ REGULATED:lending> exit`}</pre>
 
               <div className="space-y-6 px-5 py-6 sm:px-6">
                 <p className="text-sm leading-relaxed text-zinc-400">
-                  All commands are now identical in both shells (hosted and UEFI/VM), since they share one dispatcher. Here is the complete list — 23 commands, plus aliases and one UEFI-only command.
+                  All commands start with <span className="font-mono text-emerald-300">@ClaspKernel</span>.
                 </p>
 
                 <div className="space-y-6">
@@ -1067,10 +1069,6 @@ REGULATED:lending> exit`}</pre>
                     </div>
                   ))}
                 </div>
-
-                <p className="border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-zinc-500">
-                  <span className="font-medium text-zinc-400">Notes:</span> verbs are case-insensitive; arguments are case-preserving (important for photonic numbers). <span className="font-mono text-zinc-400">HELP</span> in the UEFI shell also appends the <span className="font-mono text-zinc-400">FIRMWARE</span> line. The canonical verb set is maintained in <span className="font-mono text-zinc-400">src/commands.rs</span> (<span className="font-mono text-zinc-400">COMMAND_VERBS</span>), with a test asserting <span className="font-mono text-zinc-400">HELP</span> lists every one.
-                </p>
               </div>
             </div>
           )}
