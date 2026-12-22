@@ -14,7 +14,6 @@ const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/release
 
 const NAV = [
   { label: 'Platform', href: '#platform' },
-  { label: 'Confidential Data', href: '#confidential-data' },
   { label: 'Clasp Native', href: '#kernel' },
   { label: 'Releases', href: RELEASES_PAGE },
   { label: 'Download', href: '#download' },
@@ -590,7 +589,6 @@ function ChordAtlas() {
               >
                 <span className="h-2 w-2 rounded-[2px]" style={{ background: sector.color }} />
                 <span className="text-zinc-300">{sector.name}</span>
-                <span className="text-zinc-600">{sector.industries}</span>
               </button>
             );
           })}
@@ -653,10 +651,10 @@ function Hero() {
       <div className="relative flex w-full flex-col items-center px-5 text-center sm:px-8">
         <div className="flex w-full flex-col items-center">
           <h1 className="w-full font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[64px]">
-            The operating system for agentic clusters.
+            The Operating System for Agentic Clusters.
           </h1>
           <p className="mt-6 w-full text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Schedule, route, and isolate agent clusters for confidential data on your existing stack — natively or inside a virtual machine.
+            Audit, merge, and route agent clusters in existing confidential workflows.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
@@ -701,18 +699,18 @@ function Stats() {
 
 const CONCEPTS = [
   {
-    icon: CircleDot, tag: '01 / CLASP', title: 'Prompt @devices and apps directly in chat',
-    body: 'Real-time subnet discovery finds hardware on your local network and software already on your machine. Tag @device or @app right inside the conversation—ClaspOS speaks each manufacturer’s native protocol and executes the work.',
+    icon: CircleDot, tag: '01 / CLASP', title: 'Prompt @devices and apps directly',
+    body: 'Auto-discovers local hardware and apps. Tag @device or @app in chat to run native protocols.',
     art: 'device',
   },
   {
-    icon: Layers3, tag: '02 / CLUSTER', title: 'Put AI, hardware, and humans in the same prompt',
-    body: 'Initiate Clasp in one click. ClaspOS collects your tools, industry rules, and neighboring domain specialists into a single team—automating the busy work behind human approval gates while writing verified files straight to disk.',
+    icon: Layers3, tag: '02 / CLUSTER', title: 'AI, hardware, and humans in one loop',
+    body: 'Group tools, rules, and specialists into a single team with approval gates and local file output.',
     art: 'cluster',
   },
   {
-    icon: Smartphone, tag: '03 / MOBILE', title: 'Control the entire stack from your phone',
-    body: 'Pair Clasp Mobile to your desktop workstation in seconds with zero cloud storage. Trigger runs remotely, check on your shop floor or cluster from anywhere, and communicate over post-quantum encrypted links.',
+    icon: Smartphone, tag: '03 / MOBILE', title: 'Control the stack from your phone',
+    body: 'Pair Clasp Mobile over post-quantum encrypted links—zero cloud storage required.',
     art: 'mobile',
   },
 ];
@@ -769,117 +767,27 @@ function Platform() {
       <div className="max-w-3xl">
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">The platform</div>
         <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          AI in your workflow.<br />Not you in AI’s wake.
+          Ai In Your Workflow.<br />Not You in Ai’s Wake.
         </h2>
         <p className="mt-5 text-base leading-relaxed text-zinc-400">
-          ClaspOS gathers your existing software, local Wi-Fi hardware, and AI models into one
-          place so you never waste time copy-pasting or letting AI dictate how you work.
+          One layer merging your local applications, subnet hardware, and agent clusters.
         </p>
       </div>
-      <div className="mt-14 grid gap-4 md:grid-cols-3">
+
+      <div className="mt-12 grid gap-4 md:grid-cols-3">
         {CONCEPTS.map((c) => {
           const Icon = c.icon;
           return (
             <div key={c.title} className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition-colors hover:border-white/20">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-zinc-500"><Icon className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.6} /> {c.tag}</div>
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                <Icon className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.6} /> {c.tag}
+              </div>
               <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{c.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">{c.body}</p>
-              <div className="mt-6"><ConceptArt kind={c.art} /></div>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">{c.body}</p>
+              <div className="mt-5"><ConceptArt kind={c.art} /></div>
             </div>
           );
         })}
-      </div>
-    </section>
-  );
-}
-
-const WORKFLOW_TIERS = [
-  {
-    icon: Lock,
-    seat: 'Free Seat',
-    title: 'General Workflows',
-    summary: 'For everyday engineering, software, design, and general automation with non-sensitive data.',
-    items: [
-      { label: '38 general domains', detail: 'CAD/CAM, software, data science, media, retail, and agriculture.' },
-      { label: 'Encrypted agent mesh', detail: 'Schedule multi-agent clusters across local hardware, desktop apps, and open models out of the box.' },
-      { label: 'Hard session boundary', detail: 'Confidential industries, redaction, and Vector Cache stay locked so sensitive work never mixes into general sessions.' },
-    ],
-  },
-  {
-    icon: ShieldCheck,
-    seat: 'Pro Seat',
-    title: 'Confidential Workflows',
-    summary: 'For PHI, financial records, legal privilege, government, defense, and safety-critical ops.',
-    items: [
-      { label: 'All 78 domains unlocked', detail: 'Adds healthcare, biotech, banking, legal, cyber, aerospace, and compliance.' },
-      { label: 'ZK Data Control', detail: 'Scans outbound prompts and files, quarantines sensitive values into local zero-knowledge nonces, and rehydrates them only on your machine.' },
-      { label: 'Local memory & Vector Cache', detail: 'Captures workflow context and semantic memory locally with zero frontier return.' },
-      { label: 'Safety interlocks & SSO', detail: 'Compliance gates, human sign-off on high-liability edge cases, and native Okta, Azure AD, and Keycloak enforcement.' },
-    ],
-  },
-];
-
-function ConfidentialData() {
-  return (
-    <section id="confidential-data" className="relative border-y border-white/[0.06] bg-white/[0.015] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-3xl">
-          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Confidential Data</div>
-          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            AI that never phones home.
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-zinc-400">
-            External models siphon valuable context back to providers. ClaspOS separates everyday
-            automation from compliance-bound work—so strict data controls apply only when liability
-            requires it.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-4 lg:grid-cols-2">
-          {WORKFLOW_TIERS.map((tier) => {
-            const Icon = tier.icon;
-            return (
-              <div
-                key={tier.seat}
-                className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-neutral-950">
-                      <Icon className="h-4 w-4 text-zinc-300" strokeWidth={1.6} />
-                    </span>
-                    <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">{tier.seat}</div>
-                      <h3 className="font-display text-xl font-semibold text-zinc-100">{tier.title}</h3>
-                    </div>
-                  </div>
-                </div>
-
-                <p className="mt-5 text-sm leading-relaxed text-zinc-400">{tier.summary}</p>
-
-                <ul className="mt-6 space-y-4 border-t border-white/[0.06] pt-6">
-                  {tier.items.map((item) => (
-                    <li key={item.label} className="flex items-start gap-3">
-                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-zinc-500" strokeWidth={1.8} />
-                      <div className="text-sm leading-relaxed text-zinc-400">
-                        <span className="font-medium text-zinc-200">{item.label}</span>
-                        <span className="text-zinc-600"> — </span>
-                        <span>{item.detail}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-4 flex flex-col justify-between gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-6 py-4 sm:flex-row sm:items-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300">No Frontier Return</span>
-          <span className="text-xs leading-relaxed text-zinc-400 sm:text-sm">
-            Company-wide workflows, staff risk guardrails, and verified deliverables stay strictly on premises.
-          </span>
-        </div>
       </div>
     </section>
   );
@@ -889,26 +797,26 @@ const NATIVE_FEATURES = [
   {
     icon: Cpu,
     tag: 'The kernel',
-    title: 'Two policies, one core.',
-    body: 'REGULATED is private, non-egress, and audited. UNREGULATED is shareable over an encrypted agent mesh. Each layer carries 39 industries — 78 in total — and an industry cannot cross layers.',
+    title: 'Two Policies',
+    body: 'Regulated is private, non-egress, and audited. Unregulated is shareable across agents.',
   },
   {
     icon: Terminal,
     tag: 'ClaspLLM',
-    title: 'A tiny model with a hard limit.',
-    body: 'A transformer written from scratch in pure Rust. No downloaded weights, a fixed 127-token vocabulary, and bounded control-token output. It knows which policy layer is active and routes CLASP intents inside that layer.',
+    title: 'A Tiny Model',
+    body: 'A transformer in Rust. No downloaded weights and a bounded output. It knows which policy is active and routes inside the layer.',
   },
   {
     icon: ShieldCheck,
     tag: 'Root of trust',
-    title: 'Identity you can verify.',
-    body: 'Boot hash, capability seals, and workload identity use a canonical pure-Rust quantum hash with a byte-identical Python reference. REGULATED processes carry HMAC attestations keyed from the local Keychain — never your browser — plus a hash-chained audit trail.',
+    title: 'Identity You Can Verify',
+    body: 'Identity hashing and a byte-identical reference. Regulated processes carry HMAC attestations from your local Keychain, and a hash-chained audit trail.',
   },
   {
     icon: Lock,
     tag: 'Airlock',
-    title: 'A one-way diode.',
-    body: 'A regulated agent can pass typed, allowlisted aggregate summaries to the unregulated mesh — never raw records, free text, or capabilities. Quota-limited, audited on both sides, and off by default.',
+    title: 'One Way Ai',
+    body: 'Agents pass only what you allow, but never raw records, free text, or capabilities.',
   },
 ];
 
@@ -980,7 +888,7 @@ function NativeKernel() {
         <div className="max-w-3xl">
           <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Clasp Native</div>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            The kernel is in your chat bar.
+            Kernel Chat.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-zinc-400">
             Type <span className="font-mono text-emerald-300">@ClaspKernel</span> in the main ClaspOS input and it becomes a command line. Replies land inline in the conversation, tagged <span className="font-mono text-emerald-300">&lt;shell&gt;</span> — no separate window, no context switch.
@@ -1002,7 +910,24 @@ function NativeKernel() {
           })}
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+        <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+            <ShieldCheck className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.6} />
+            Liability
+          </div>
+          <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-zinc-100">
+            Auditing
+          </h3>
+          <div className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-400">
+            <p>Delegating a task to Ai does not insulate a company or its personnel from criminal or civil exposure.</p>
+            <p>If you or an employee instruct Ai to do something illegal, you are liable. Companies must now show what Ai was authorized to do.</p>
+            <p className="pt-1 text-zinc-200">
+              ClaspOS has auditable proof of work. Built-in auditing and hash-chained proof of action at the individual and company-wide layers.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
           <button
             type="button"
             onClick={() => setCommandsOpen((v) => !v)}
@@ -1015,8 +940,7 @@ function NativeKernel() {
               <Terminal className="h-4 w-4 text-zinc-400 sm:h-5 sm:w-5" />
               Commands Available
             </span>
-            <span className="flex items-center gap-2.5 text-zinc-500">
-              <span className="hidden text-xs tracking-[0.12em] sm:inline">25 commands + UEFI</span>
+            <span className="flex items-center text-zinc-500">
               <ChevronDown
                 className={`h-5 w-5 transition-transform duration-200 ${commandsOpen ? 'rotate-180' : ''}`}
               />
@@ -1069,14 +993,14 @@ REGULATED:lending> exit`}</pre>
                     </div>
                   ))}
                 </div>
+
+                <p className="border-t border-white/[0.06] pt-4 text-sm leading-relaxed text-zinc-500">
+                  Built for macOS, Windows, Linux, Android, WASI edge runtimes, and a bare-metal UEFI application. The VM serial console is the next transport behind the same chat interface — the experience does not change when the kernel moves into a virtual machine.
+                </p>
               </div>
             </div>
           )}
         </div>
-
-        <p className="mt-6 text-sm leading-relaxed text-zinc-500">
-          Built for macOS, Windows, Linux, Android, WASI edge runtimes, and a bare-metal UEFI application. The VM serial console is the next transport behind the same chat interface — the experience does not change when the kernel moves into a virtual machine.
-        </p>
       </div>
     </section>
   );
@@ -1137,7 +1061,6 @@ function Download() {
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Get started</div>
         <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Keep your IP internal.<br />Start in minutes.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">Free to download and run locally. Your keys, models, and files stay on your hardware.</p>
 
         {/* 1. Terminal install */}
         <div className="mt-14 text-left">
@@ -1198,12 +1121,6 @@ function Download() {
             <DownloadIcon className="h-3.5 w-3.5 text-zinc-600 transition-colors group-hover:text-zinc-200" />
           </a>
         </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] text-zinc-600">
-          <span className="inline-flex items-center gap-1.5"><Check className="h-3 w-3 text-zinc-500" /> Free to start</span>
-          <span className="inline-flex items-center gap-1.5"><Check className="h-3 w-3 text-zinc-500" /> No cloud lock-in</span>
-          <span className="inline-flex items-center gap-1.5"><Check className="h-3 w-3 text-zinc-500" /> Keys stay on your machine</span>
-        </div>
       </div>
     </section>
   );
@@ -1214,11 +1131,12 @@ function Footer() {
     <footer className="border-t border-white/[0.06] bg-[#030304]">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
         <div className="flex items-center gap-3"><Logo size={24} /><span className="font-display text-sm font-semibold">ClaspOS</span><span className="font-mono text-[10px] text-zinc-600">© 2026</span></div>
-        <div className="flex items-center gap-6 font-mono text-[10px] text-zinc-600">
+        <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-[10px] text-zinc-600">
           <a href="#platform" className="hover:text-zinc-300">Platform</a>
-          <a href="#confidential-data" className="hover:text-zinc-300">Confidential Data</a>
+          <a href="#kernel" className="hover:text-zinc-300">Clasp Native</a>
           <a href="#download" className="hover:text-zinc-300">Download</a>
           <a href={RELEASES_PAGE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-300">Releases <ArrowUpRight className="h-3 w-3" /></a>
+          <a href="https://www.linkedin.com/in/karlroesch/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-300">Contact · LinkedIn <ArrowUpRight className="h-3 w-3" /></a>
         </div>
       </div>
     </footer>
@@ -1233,7 +1151,6 @@ export default function App() {
         <Hero />
         <Stats />
         <Platform />
-        <ConfidentialData />
         <NativeKernel />
         <Download />
       </main>
