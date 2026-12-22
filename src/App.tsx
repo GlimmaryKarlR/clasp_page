@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Cpu, Download as DownloadIcon, ArrowRight, ArrowUpRight, Github, Menu, X, Check,
+  Cpu, Download as DownloadIcon, ArrowUpRight, Github, Menu, X, Check,
   Monitor, Command, AppWindow, CircleDot, TerminalSquare,
   ShieldCheck, Lock, Smartphone, Layers3, Copy, Terminal, ChevronDown,
 } from 'lucide-react';
@@ -15,7 +15,7 @@ const RELEASES_PAGE = 'https://github.com/GlimmaryKarlR/ClaspOs-Releases/release
 const NAV = [
   { label: 'Platform', href: '#platform' },
   { label: 'Clasp Native', href: '#kernel' },
-  { label: 'Releases', href: RELEASES_PAGE },
+  { label: 'Install', href: '#download' },
   { label: 'Download', href: '#download' },
 ];
 
@@ -656,13 +656,6 @@ function Hero() {
           <p className="mt-6 w-full text-base leading-relaxed text-zinc-400 sm:text-lg">
             Audit, merge, and route agent clusters in existing confidential workflows.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href="#download" className="group inline-flex rounded-xl bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-400 p-[2.5px] shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110">
-              <span className="inline-flex items-center gap-2 rounded-[10px] bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-neutral-800">
-                Download ClaspOS <ArrowRight className="h-4 w-4" />
-              </span>
-            </a>
-          </div>
           <p className="mt-6 font-mono text-[10px] text-zinc-600">macOS · Windows · Linux · Virtual Machine</p>
         </div>
         <div className="relative mt-10 flex w-full justify-center"><ChordAtlas /></div>
@@ -1020,13 +1013,13 @@ const TERMINAL_COMMANDS = [
   {
     id: 'mac',
     label: 'macOS / Linux',
-    hint: 'Paste into Terminal',
+    hint: 'Paste into Terminal and hit enter',
     command: `curl -fsSL ${INSTALL_SCRIPTS_BASE}/install.sh | bash`,
   },
   {
     id: 'win',
     label: 'Windows',
-    hint: 'Paste into PowerShell',
+    hint: 'Paste into PowerShell and hit enter',
     command: `irm ${INSTALL_SCRIPTS_BASE}/install.ps1 | iex`,
   },
 ] as const;
@@ -1060,7 +1053,7 @@ function Download() {
     <section id="download" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Get started</div>
-        <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Keep your IP internal.<br />Start in minutes.</h2>
+        <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Installation</h2>
 
         {/* 1. Terminal install */}
         <div className="mt-14 text-left">
@@ -1069,7 +1062,6 @@ function Download() {
               <Terminal className="h-4 w-4 text-zinc-400" strokeWidth={1.6} />
               Terminal install
             </h3>
-            <p className="text-xs text-zinc-500">Paste into Terminal and Hit Enter.</p>
           </div>
           <div className="space-y-3">
             {TERMINAL_COMMANDS.map((c) => (
