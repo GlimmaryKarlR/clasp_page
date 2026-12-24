@@ -1053,7 +1053,7 @@ function Download() {
     <section id="download" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Get started</div>
-        <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Installation</h2>
+        <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Keep Your Intellectual Property Internal.<br />Install Now</h2>
 
         {/* 1. Terminal install */}
         <div className="mt-14 text-left">
