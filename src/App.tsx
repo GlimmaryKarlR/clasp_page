@@ -1165,7 +1165,7 @@ function Download() {
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.015] px-4 py-3 text-xs">
-            <span className="text-zinc-400">Enterprise licensing — pricing to be discussed (typically $10,000+/year). Services, seat adjustments &amp; liability to be discussed in the written agreement.</span>
+            <span className="text-zinc-400">Contact for enterprise pricing. Services, seat adjustments &amp; liability to be discussed in the written agreement.</span>
             <div className="flex flex-wrap gap-2">
               <a href="mailto:karlroescharchitecture@gmail.com?subject=ClaspOS%20Enterprise%20License" className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-zinc-200 hover:bg-white/[0.08]">
                 karlroescharchitecture@gmail.com
