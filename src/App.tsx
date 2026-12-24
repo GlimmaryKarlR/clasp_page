@@ -1113,6 +1113,69 @@ function Download() {
             <DownloadIcon className="h-3.5 w-3.5 text-zinc-600 transition-colors group-hover:text-zinc-200" />
           </a>
         </div>
+
+        {/* 3. License — acceptance by downloading */}
+        <div className="mt-14 border-t border-white/[0.06] pt-12 text-left">
+          <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">License</div>
+          <h3 className="font-display text-2xl font-semibold text-zinc-100">Clasp Photonic Pairing License</h3>
+          <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+            By downloading, installing, or using ClaspOS you accept these terms. Honor-based —
+            no background company-size checks, unlimited runs in both tiers. The same license
+            covers Clasp Kernel and the Photonic Pairing library.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-sm font-semibold text-zinc-100">Small Business</span>
+                <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">Free</span>
+              </div>
+              <p className="text-[11px] text-zinc-500">
+                Fewer than 50 employees <strong className="text-zinc-300">and</strong> less than $1,000,000 annual gross revenue.
+              </p>
+              <ul className="space-y-1 text-[11px] text-zinc-400">
+                <li>• Unlimited runs, advertising supported</li>
+                <li>• All 78 industries, coding agents &amp; browser drivers</li>
+                <li>• Local-first data control, BYOC &amp; energy ledger</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-sm font-semibold text-zinc-100">Enterprise</span>
+                <span className="rounded-full border border-blue-500/25 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] text-blue-300">Annual license</span>
+              </div>
+              <p className="text-[11px] text-zinc-500">
+                50 or more employees <strong className="text-zinc-300">or</strong> $1,000,000+ annual gross revenue — requires a separate written commercial license.
+              </p>
+              <ul className="space-y-1 text-[11px] text-zinc-400">
+                <li>• Ad-free, unlimited runs</li>
+                <li>• Company-wide intelligence, departments &amp; company LLM hats</li>
+                <li>• Company email / seat association &amp; administration</li>
+              </ul>
+            </div>
+          </div>
+
+          <p className="mt-4 text-[11px] leading-relaxed text-zinc-500">
+            Associated signup emails are retained for license administration. If a review indicates
+            Enterprise-sized use on the Small Business license, we contact the registered email with
+            <span className="text-zinc-300"> 10 days' notice</span> to execute an Enterprise license or
+            cease use (seat rollover or cancellation). Enforcement is limited to lawful notice and
+            contract remedies.
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.015] px-4 py-3 text-xs">
+            <span className="text-zinc-400">Enterprise licensing — pricing to be discussed (typically $10,000+/year). Services, seat adjustments &amp; liability to be discussed in the written agreement.</span>
+            <div className="flex flex-wrap gap-2">
+              <a href="mailto:karlroescharchitecture@gmail.com?subject=ClaspOS%20Enterprise%20License" className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-zinc-200 hover:bg-white/[0.08]">
+                karlroescharchitecture@gmail.com
+              </a>
+              <a href="https://www.linkedin.com/in/karlroesch/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-zinc-200 hover:bg-white/[0.08]">
+                LinkedIn <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1127,7 +1190,9 @@ function Footer() {
           <a href="#platform" className="hover:text-zinc-300">Platform</a>
           <a href="#kernel" className="hover:text-zinc-300">Clasp Native</a>
           <a href="#download" className="hover:text-zinc-300">Download</a>
+          <a href="#download" className="hover:text-zinc-300">License</a>
           <a href={RELEASES_PAGE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-300">Releases <ArrowUpRight className="h-3 w-3" /></a>
+          <a href="mailto:karlroescharchitecture@gmail.com?subject=ClaspOS%20Enterprise%20License" className="hover:text-zinc-300">Enterprise</a>
           <a href="https://www.linkedin.com/in/karlroesch/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-300">Contact · LinkedIn <ArrowUpRight className="h-3 w-3" /></a>
         </div>
       </div>
