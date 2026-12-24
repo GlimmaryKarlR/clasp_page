@@ -1117,7 +1117,7 @@ function Download() {
         {/* 3. License — acceptance by downloading */}
         <div className="mt-14 border-t border-white/[0.06] pt-12 text-left">
           <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">License</div>
-          <h3 className="font-display text-2xl font-semibold text-zinc-100">Clasp Photonic Pairing License</h3>
+          <h3 className="font-display text-2xl font-semibold text-zinc-100">ClaspOS License</h3>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 space-y-2">
